@@ -9,7 +9,7 @@ Sitio del club de fútbol virtual competitivo **Desertores Unidos ESP** (Clubes 
 
 - Es una web estática servida por **Vercel** (conectado a este repositorio). No hay backend.
 - Todos los datos (partidos, rendimiento, convocatoria, plantel, bono y redes) están en **`datos.json`**.
-- El **panel de administración** (botón *Administrar* en el pie de la web, o `/#admin`) edita esos datos y los guarda en `datos.json` con un commit, a través de la API de GitHub.
+- El **panel de administración** (entrada privada en **/admin**, no está enlazada en la web) edita esos datos y los guarda en `datos.json` con un commit, a través de la API de GitHub.
 - Después de cada guardado, Vercel vuelve a publicar la web sola en **menos de 1 minuto**.
 
 ## Crear el token para el panel (una sola vez)
@@ -18,7 +18,7 @@ Sitio del club de fútbol virtual competitivo **Desertores Unidos ESP** (Clubes 
 2. **Repository access:** *Only select repositories* → `desertores-unidos-esp`.
 3. **Permissions → Repository permissions → Contents:** *Read and write*. No hace falta ningún otro permiso.
 4. Pon una fecha de vencimiento (por ejemplo 90 días) y copia el token (`github_pat_…`).
-5. En la web abre el panel, pega el token y toca **Conectar**. Marca *Recordar en este dispositivo* solo en tu propio celular o PC.
+5. Entra a **https://desertores-unidos-esp.vercel.app/admin**, pega el token y toca **Entrar**. Marca *Mantener la sesión* solo en tu propio celular o PC.
 
 El token se guarda únicamente en el navegador donde lo pegas y nunca se sube al repositorio. Si lo pierdes o sospechas que alguien lo vio, bórralo en GitHub y crea uno nuevo.
 

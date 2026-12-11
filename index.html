@@ -568,7 +568,7 @@ $('#tryout').addEventListener('submit',e=>{e.preventDefault();const n=S.club.red
 const render=()=>{
   rHero();rAgenda();rPartidos();rConv();rPlantel();rStats();rBono();rCom();
   document.querySelectorAll('[data-s]').forEach(e=>e.hidden=!S.club.ejemplo);
-  $('#src').innerHTML=loaded?'<a href="#admin" style="color:var(--mute)">Administrar</a>':'Cargando datos…';
+  $('#src').textContent=loaded?'':'Cargando datos…';
 };
 render();
 
@@ -615,24 +615,34 @@ const del=async path=>{const prev=clean(dump());delPath(path);const ok=await com
 const confirmBtn=(btn,fn)=>{if(btn.dataset.sure){fn()}else{btn.dataset.sure=1;const t=btn.textContent;btn.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete btn.dataset.sure;btn.textContent=t},3500)}};
 
 const openAdm=()=>{$('#adm').hidden=false;document.body.style.overflow='hidden';rTabs();rTab()};
-const closeAdm=()=>{$('#admBtn').hidden=!getTk();$('#adm').hidden=true;document.body.style.overflow='';editing=null;if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)};
+const closeAdm=()=>{$('#admBtn').hidden=!getTk();$('#adm').hidden=true;document.body.style.overflow='';editing=null;if(location.hash==='#admin'||/\/admin\/?$/.test(location.pathname))history.replaceState(null,'','/')};
 $('#admBtn').hidden=!getTk();$('#admBtn').addEventListener('click',openAdm);$('#admClose').addEventListener('click',closeAdm);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#adm').hidden)closeAdm()});
 const rTabs=()=>{$('#tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" type="button" data-t="${k}" aria-selected="${k===tab}">${t}</button>`).join('')};
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;editing=null;rTabs();rTab()});
 
-const banner=()=>getTk()?`<div class="hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px">Conectado a GitHub · cada cambio se publica en la web en 1 minuto aprox. <button class="btn sm ghost" type="button" id="tkOut">Desconectar</button></div>`:
-`<div class="warn"><b>Conecta GitHub para guardar.</b> Pega tu token (fine-grained, solo para el repositorio ${GH.repo}, permiso Contents: Read and write).
-<form id="tkF" class="fgrid" style="margin-top:12px"><label class="full">Token<input id="tkI" type="password" autocomplete="off" required placeholder="github_pat_…"></label>
-<label class="chk"><input type="checkbox" id="tkK"> Recordar en este dispositivo</label><button class="btn fill sm" type="submit">Conectar</button></form></div>`;
-const rTab=()=>{const B=$('#ab');B.innerHTML=banner()+({partidos:tPartidos,rend:tRend,conv:tConv,plantel:tPlantel,club:tClub}[tab])();
+const banner=()=>`<div class="hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px">Sesión de administrador activa · cada cambio se publica en la web en 1 minuto aprox. <button class="btn sm ghost" type="button" id="tkOut">Cerrar sesión</button></div>`;
+const loginView=()=>`<div style="max-width:460px;margin:40px auto;text-align:center">
+  <img src="img/escudo.webp" alt="" style="width:110px;margin:0 auto 14px"><h2 style="font-size:38px">Acceso administradores</h2>
+  <p class="lead" style="margin:10px auto 22px">Solo para el cuerpo técnico del club. Entra con tu token de GitHub.</p>
+  <form id="tkF" class="card" style="display:grid;gap:14px;text-align:left"><label>Token de acceso<input id="tkI" type="password" autocomplete="off" required placeholder="github_pat_…"></label>
+  <label class="chk"><input type="checkbox" id="tkK"> Mantener la sesión en este dispositivo</label><button class="btn fill" type="submit" id="tkGo">Entrar</button>
+  <p class="hint" id="tkMsg" style="margin:0" role="alert"></p></form>
+  <a class="btn ghost sm" href="./" style="margin-top:18px">Volver a la web</a></div>`;
+const rTab=()=>{const B=$('#ab'),on=!!getTk();$('#tabs').hidden=!on;
+  if(!on){B.innerHTML=loginView();bLogin();return}
+  B.innerHTML=banner()+({partidos:tPartidos,rend:tRend,conv:tConv,plantel:tPlantel,club:tClub}[tab])();
   ({partidos:bPartidos,rend:bRend,conv:bConv,plantel:bPlantel,club:bClub}[tab])();
-  $('#tkOut')?.addEventListener('click',()=>{setTk('');rTab();toast('Token borrado de este dispositivo.')});
-  $('#tkF')?.addEventListener('submit',async e=>{e.preventDefault();const t=$('#tkI').value.trim();
-    try{const r=await fetch(API,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});const j=r.ok?await r.json():null;
-      if(!j||!(j.permissions&&j.permissions.push)){toast(r.status===401?'Token inválido.':'Ese token no puede escribir en '+GH.repo+'.');return}
-      setTk(t,$('#tkK').checked);toast('Conectado ✓');rTab()}catch{toast('No se pudo verificar el token.')}});
-  if(!getTk())$('#ab').querySelectorAll('button[type=submit]:not(#tkF button),#rSave,#cSave,#wipe').forEach(b=>b.disabled=true)};
+  $('#tkOut')?.addEventListener('click',()=>{setTk('');$('#admBtn').hidden=true;closeAdm();toast('Sesión cerrada en este dispositivo.')})};
+const canWrite=async t=>{const r=await fetch(API,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},cache:'no-store'});if(r.status===401)return false;const j=r.ok?await r.json():null;return !!(j&&j.permissions&&j.permissions.push)};
+const bLogin=()=>{let fails=0;
+  $('#tkF').addEventListener('submit',async e=>{e.preventDefault();const t=$('#tkI').value.trim(),go=$('#tkGo'),msg=$('#tkMsg');
+    if(fails>=3){msg.textContent='Demasiados intentos. Espera un momento.';return}
+    go.disabled=true;msg.textContent='Verificando…';
+    try{if(await canWrite(t)){setTk(t,$('#tkK').checked);$('#admBtn').hidden=false;rTabs();rTab();toast('Bienvenido ✓')}
+      else{fails++;msg.textContent='Acceso denegado: ese token no tiene permiso de administrador.';if(fails>=3)setTimeout(()=>fails=0,30000)}}
+    catch{msg.textContent='No se pudo verificar. Revisa tu conexión.'}
+    if(go.isConnected){go.disabled=false;$('#tkI').value=''}})};
 const busy=()=>!$('#adm').hidden&&(editing||$('#ab').contains(document.activeElement)&&document.activeElement.matches('input,select,textarea'));
 const refreshAdm=()=>{if(!$('#adm').hidden&&!busy())rTab()};
 
@@ -780,7 +790,9 @@ const bClub=()=>{
     if(await commit('Borra datos de ejemplo (panel)')){render();rTab()}else{load(prev);render()}}));
 };
 
-if(location.hash==='#admin')setTimeout(openAdm,0);
+const isAdminUrl=()=>location.hash==='#admin'||/\/admin\/?$/.test(location.pathname);
+if(isAdminUrl())setTimeout(openAdm,0);
+if(getTk())canWrite(getTk()).then(ok=>{if(!ok){setTk('');$('#admBtn').hidden=true;if(!$('#adm').hidden)rTab()}}).catch(()=>{});
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdm()});
 
 // ---------- carga de datos ----------

@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [{ "source": "/admin", "destination": "/index.html" }],
+  "headers": [
+    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/datos.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
