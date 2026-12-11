@@ -3,14 +3,14 @@
 Sitio del club de fútbol virtual competitivo **Desertores Unidos ESP** (Clubes Pro, FC 27).
 *El rugido nos une.*
 
-🌐 **Web:** https://juanko15tokyo.github.io/desertores-unidos-esp/
+🌐 **Web:** https://desertores-unidos-esp.vercel.app/
 
 ## Cómo funciona
 
-- Es una web estática servida por **GitHub Pages**. No hay backend.
+- Es una web estática servida por **Vercel** (conectado a este repositorio). No hay backend.
 - Todos los datos (partidos, rendimiento, convocatoria, plantel, bono y redes) están en **`datos.json`**.
 - El **panel de administración** (botón *Administrar* en el pie de la web, o `/#admin`) edita esos datos y los guarda en `datos.json` con un commit, a través de la API de GitHub.
-- Después de cada guardado, GitHub Pages vuelve a publicar la web en **1 minuto aprox.**
+- Después de cada guardado, Vercel vuelve a publicar la web sola en **menos de 1 minuto**.
 
 ## Crear el token para el panel (una sola vez)
 
