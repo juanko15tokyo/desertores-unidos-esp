@@ -1,0 +1,481 @@
+{
+ "club": {
+  "nombre": "Desertores Unidos ESP",
+  "temporada": "2026/27",
+  "ejemplo": true,
+  "titular": "De vuelta a las canchas",
+  "bajada": "Volvimos a competir. Empezamos en el torneo ESEGE. Nos vemos en la cancha.",
+  "circuitos": [
+   {
+    "n": "Torneo ESEGE",
+    "d": "Próxima fecha"
+   },
+   {
+    "n": "AMC · VPA",
+    "d": "Circuitos previstos"
+   },
+   {
+    "n": "LPC",
+    "d": "Nueva temporada"
+   }
+  ],
+  "redes": {
+   "instagram": "",
+   "tiktok": "",
+   "whatsapp": "",
+   "correo": "",
+   "discord": "",
+   "usuario": "@desertoresunidosesp"
+  },
+  "reglas": {
+   "pj": 1,
+   "g": 3,
+   "a": 2,
+   "mvp": 5,
+   "vi": 3,
+   "aus": -5
+  },
+  "notaMinima": 6.5,
+  "bolsa": {
+   "monto": 100000,
+   "moneda": "COP",
+   "reparto": [
+    50,
+    30,
+    20
+   ]
+  },
+  "ligaNombre": "Torneo ESEGE · Grupo A",
+  "liga": [
+   {
+    "eq": "Desertores Unidos ESP",
+    "pj": 3,
+    "dg": 5,
+    "pts": 7,
+    "yo": true
+   },
+   {
+    "eq": "Halcones Negros FC",
+    "pj": 3,
+    "dg": 3,
+    "pts": 6
+   },
+   {
+    "eq": "Atlético Pixel",
+    "pj": 3,
+    "dg": -1,
+    "pts": 4
+   },
+   {
+    "eq": "Los Sin Ping",
+    "pj": 3,
+    "dg": -7,
+    "pts": 0
+   }
+  ]
+ },
+ "conv": {
+  "partido": "m4",
+  "formacion": "4-3-3",
+  "titulares": [
+   "j01",
+   "j03",
+   "j04",
+   "j05",
+   "j02",
+   "j08",
+   "j06",
+   "j10",
+   "j11",
+   "j09",
+   "j07"
+  ],
+  "suplentes": [
+   "j12",
+   "j13",
+   "j16",
+   "j17",
+   "j19"
+  ],
+  "conexion": "20:30",
+  "nota": "Conexión 30 min antes en el canal de voz del club. Quien no confirme antes del día anterior a las 18:00 pierde la titularidad."
+ },
+ "jugadores": {
+  "j10": {
+   "alias": "JUANJO9925",
+   "dorsal": 10,
+   "pos": "MCO",
+   "cap": true,
+   "activo": true
+  },
+  "j01": {
+   "alias": "MURO_KRATOS",
+   "dorsal": 1,
+   "pos": "POR",
+   "cap": false,
+   "activo": true
+  },
+  "j04": {
+   "alias": "Zaga_Feroz",
+   "dorsal": 4,
+   "pos": "DFC",
+   "cap": false,
+   "activo": true
+  },
+  "j05": {
+   "alias": "elTanque_co",
+   "dorsal": 5,
+   "pos": "DFC",
+   "cap": false,
+   "activo": true
+  },
+  "j03": {
+   "alias": "Flecha_LI",
+   "dorsal": 3,
+   "pos": "LI",
+   "cap": false,
+   "activo": true
+  },
+  "j02": {
+   "alias": "Lateral_X7",
+   "dorsal": 2,
+   "pos": "LD",
+   "cap": false,
+   "activo": true
+  },
+  "j06": {
+   "alias": "Pivote_Rex",
+   "dorsal": 6,
+   "pos": "MCD",
+   "cap": false,
+   "activo": true
+  },
+  "j08": {
+   "alias": "Motorcito88",
+   "dorsal": 8,
+   "pos": "MC",
+   "cap": false,
+   "activo": true
+  },
+  "j11": {
+   "alias": "Rayo_Izq",
+   "dorsal": 11,
+   "pos": "EI",
+   "cap": false,
+   "activo": true
+  },
+  "j07": {
+   "alias": "Gambeta7",
+   "dorsal": 7,
+   "pos": "ED",
+   "cap": false,
+   "activo": true
+  },
+  "j09": {
+   "alias": "Killer_9DU",
+   "dorsal": 9,
+   "pos": "DC",
+   "cap": false,
+   "activo": true
+  },
+  "j13": {
+   "alias": "Sombra_DFC",
+   "dorsal": 13,
+   "pos": "DFC",
+   "cap": false,
+   "activo": true
+  },
+  "j16": {
+   "alias": "Volante_23",
+   "dorsal": 16,
+   "pos": "MC",
+   "cap": false,
+   "activo": true
+  },
+  "j17": {
+   "alias": "Picante_ED",
+   "dorsal": 17,
+   "pos": "ED",
+   "cap": false,
+   "activo": true
+  },
+  "j19": {
+   "alias": "Nueve_Bis",
+   "dorsal": 19,
+   "pos": "DC",
+   "cap": false,
+   "activo": true
+  },
+  "j12": {
+   "alias": "Guante_2",
+   "dorsal": 12,
+   "pos": "POR",
+   "cap": false,
+   "activo": true
+  }
+ },
+ "partidos": {
+  "m1": {
+   "comp": "ESEGE",
+   "temporada": "2026/27",
+   "fase": "Grupo A · Fecha 1",
+   "rival": "Los Sin Ping",
+   "fecha": "2026-11-27",
+   "hora": "21:00",
+   "local": true,
+   "estado": "Finalizado",
+   "gf": 4,
+   "gc": 0,
+   "url": "",
+   "stats": {
+    "j01": {
+     "j": 1,
+     "vi": 1,
+     "nota": 6.8
+    },
+    "j03": {
+     "j": 1,
+     "vi": 1,
+     "nota": 6.5
+    },
+    "j04": {
+     "j": 1,
+     "vi": 1,
+     "nota": 7.2
+    },
+    "j05": {
+     "j": 1,
+     "vi": 1,
+     "nota": 6.4
+    },
+    "j02": {
+     "j": 1,
+     "vi": 1,
+     "nota": 7.1
+    },
+    "j08": {
+     "j": 1,
+     "a": 1,
+     "nota": 7.2
+    },
+    "j06": {
+     "j": 1,
+     "nota": 6.4
+    },
+    "j10": {
+     "j": 1,
+     "g": 1,
+     "a": 2,
+     "nota": 8.4
+    },
+    "j11": {
+     "j": 1,
+     "g": 1,
+     "a": 1,
+     "nota": 7.4
+    },
+    "j09": {
+     "j": 1,
+     "g": 2,
+     "mvp": 1,
+     "nota": 8.9
+    },
+    "j07": {
+     "j": 1,
+     "nota": 6.4
+    },
+    "j13": {
+     "j": 1,
+     "vi": 1,
+     "nota": 6.9
+    },
+    "j17": {
+     "j": 1,
+     "nota": 6.6
+    }
+   }
+  },
+  "m2": {
+   "comp": "ESEGE",
+   "temporada": "2026/27",
+   "fase": "Grupo A · Fecha 2",
+   "rival": "Atlético Pixel",
+   "fecha": "2026-12-02",
+   "hora": "21:30",
+   "local": false,
+   "estado": "Finalizado",
+   "gf": 2,
+   "gc": 2,
+   "url": "",
+   "stats": {
+    "j01": {
+     "j": 1,
+     "nota": 7.2
+    },
+    "j03": {
+     "j": 1,
+     "nota": 7.6
+    },
+    "j04": {
+     "j": 1,
+     "nota": 7.1
+    },
+    "j05": {
+     "j": 1,
+     "nota": 6.9
+    },
+    "j02": {
+     "j": 1,
+     "nota": 7.7
+    },
+    "j08": {
+     "j": 1,
+     "nota": 6.4
+    },
+    "j06": {
+     "j": 1,
+     "nota": 7.5
+    },
+    "j10": {
+     "j": 1,
+     "g": 1,
+     "a": 1,
+     "mvp": 1,
+     "nota": 8.5
+    },
+    "j11": {
+     "j": 1,
+     "a": 1,
+     "nota": 6.9
+    },
+    "j09": {
+     "j": 1,
+     "nota": 6.5
+    },
+    "j07": {
+     "j": 1,
+     "g": 1,
+     "nota": 7.3
+    },
+    "j16": {
+     "j": 1,
+     "nota": 7.1
+    }
+   }
+  },
+  "m3": {
+   "comp": "ESEGE",
+   "temporada": "2026/27",
+   "fase": "Grupo A · Fecha 3",
+   "rival": "Halcones Negros FC",
+   "fecha": "2026-12-06",
+   "hora": "21:00",
+   "local": true,
+   "estado": "Finalizado",
+   "gf": 2,
+   "gc": 1,
+   "url": "",
+   "stats": {
+    "j01": {
+     "j": 1,
+     "nota": 6.8
+    },
+    "j03": {
+     "j": 1,
+     "nota": 7.1
+    },
+    "j04": {
+     "j": 1,
+     "nota": 6.4
+    },
+    "j05": {
+     "j": 1,
+     "nota": 6.4
+    },
+    "j02": {
+     "j": 1,
+     "nota": 6.6
+    },
+    "j08": {
+     "j": 1,
+     "nota": 7.3
+    },
+    "j06": {
+     "j": 1,
+     "a": 1,
+     "nota": 7.3
+    },
+    "j10": {
+     "j": 1,
+     "a": 1,
+     "nota": 7.1
+    },
+    "j11": {
+     "j": 1,
+     "g": 1,
+     "mvp": 1,
+     "nota": 8.5
+    },
+    "j09": {
+     "j": 1,
+     "g": 1,
+     "nota": 7.5
+    },
+    "j07": {
+     "j": 0,
+     "aus": 1
+    },
+    "j13": {
+     "j": 1,
+     "nota": 7.4
+    },
+    "j17": {
+     "j": 1,
+     "nota": 7.1
+    }
+   }
+  },
+  "m4": {
+   "comp": "ESEGE",
+   "temporada": "2026/27",
+   "fase": "Cuartos de final · Ida",
+   "rival": "Wolves Esports",
+   "fecha": "2026-12-14",
+   "hora": "21:00",
+   "local": true,
+   "estado": "Programado",
+   "gf": null,
+   "gc": null,
+   "url": "",
+   "stats": {}
+  },
+  "m5": {
+   "comp": "ESEGE",
+   "temporada": "2026/27",
+   "fase": "Cuartos de final · Vuelta",
+   "rival": "Wolves Esports",
+   "fecha": "2026-12-17",
+   "hora": "21:30",
+   "local": false,
+   "estado": "Programado",
+   "gf": null,
+   "gc": null,
+   "url": "",
+   "stats": {}
+  },
+  "m6": {
+   "comp": "Amistoso",
+   "temporada": "2026/27",
+   "fase": "Preparación",
+   "rival": "Real Lag CF",
+   "fecha": "2026-12-20",
+   "hora": "20:00",
+   "local": true,
+   "estado": "Programado",
+   "gf": null,
+   "gc": null,
+   "url": "",
+   "stats": {}
+  }
+ }
+}

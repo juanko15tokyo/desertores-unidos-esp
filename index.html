@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desertores Unidos ESP | Fútbol virtual competitivo</title>
+<meta name="claude:search" content="Sitio de un club de fútbol virtual competitivo de Clubes Pro en FC 27, en negro, dorado y granate con escudo de león. Muestra el próximo partido con cuenta regresiva, calendario y resultados por torneo, convocatoria sobre una cancha, plantel, estadísticas y un ranking mensual de bonos. Incluye un panel de administración para cargar partidos, rendimiento, convocatorias y plantel. Parecido a la web de un club de fútbol o equipo de esports.">
+<link rel="icon" href="img/escudo.webp">
+<meta property="og:title" content="Desertores Unidos ESP | Fútbol virtual competitivo">
+<meta property="og:description" content="Sigue el calendario, los resultados y el plantel de Desertores Unidos ESP.">
+<meta property="og:image" content="https://juanko15tokyo.github.io/desertores-unidos-esp/img/thumb.jpg">
+<meta property="og:url" content="https://juanko15tokyo.github.io/desertores-unidos-esp/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="description" content="Sigue el calendario, los resultados y el plantel de Desertores Unidos ESP.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--bg2:#151413;--bg3:#1f1d1b;--ink:#f1ede4;--mute:#a8a196;--gold:#dfa111;--gold2:#f0b935;--wine:#651b29;--wine2:#8a2537;--red:#b51f27;--line:#2c2825;--ok:#3fae64;--hd:"Barlow Condensed",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,52px)}
+a{color:var(--gold2)}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;position:relative}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font:700 14px/1 var(--hd);text-transform:uppercase;padding:6px 10px;border-radius:4px;background:var(--wine);color:var(--ink)}
+.sample{font-size:13px;color:var(--mute);margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:6px;font:800 17px/1 var(--hd);text-transform:uppercase;text-decoration:none;border:2px solid var(--gold);color:var(--gold2);background:transparent;cursor:pointer}
+.btn.fill{background:var(--gold);color:#0d0d0d}.btn.sm{min-height:44px;padding:0 14px;font-size:15px}.btn.ghost{border-color:var(--line);color:var(--ink)}.btn.danger{border-color:var(--red);color:#ff8b90}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font-size:24px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pos{display:inline-block;font:700 14px/1 var(--hd);padding:5px 7px;border-radius:4px;background:var(--bg3);color:var(--mute)}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font:700 16px/1 var(--hd);text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#0d0d0d;border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.cut{position:absolute;right:0;width:min(46vw,560px);height:90px;pointer-events:none;background:linear-gradient(160deg,transparent 30%,var(--wine) 30% 62%,transparent 62%),linear-gradient(160deg,transparent 64%,var(--ink) 64% 66%,transparent 66%),linear-gradient(160deg,transparent 70%,var(--ink) 70% 71.5%,transparent 71.5%);opacity:.9}
+.empty{color:var(--mute);padding:14px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}section{padding:56px 0}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px/1 var(--hd);text-transform:uppercase;flex:none}
+nav .brand img{width:42px;height:42px}
+nav .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;color:var(--mute);text-decoration:none;font:700 16px/1 var(--hd);text-transform:uppercase;padding:14px 9px;border-radius:6px}
+nav .links a:hover{color:var(--gold2);background:var(--bg3)}
+#admBtn{flex:none}
+@media(max-width:900px){nav .brand span{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/escudo.webp" alt="Escudo de Desertores Unidos ESP"><span>Desertores</span></a>
+    <div class="links"><a href="#partidos">Partidos</a><a href="#convocatoria">Convocatoria</a><a href="#plantel">Plantel</a><a href="#estadisticas">Estadísticas</a><a href="#bonos">Bonos</a><a href="#club">Club</a><a href="#comunidad">Comunidad</a></div>
+    <button class="btn fill sm" id="admBtn" type="button" hidden>Panel</button>
+  </div>
+</nav>
+
+<style>
+.hero{padding:0;background:radial-gradient(110% 90% at 85% 5%,#3b1018 0%,transparent 55%),linear-gradient(180deg,#0d0d0d,#120f0e);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:end;min-height:min(86vh,760px)}
+.hero .txt{padding:56px 0 110px}
+.hero .logo{width:min(480px,100%);margin-bottom:20px;mix-blend-mode:lighten}
+.hero .kick{font:700 17px/1 var(--hd);text-transform:uppercase;color:var(--gold2)}
+.hero h1{font-size:clamp(44px,6.4vw,72px);margin-top:8px}
+.hero p{color:var(--mute);font-size:17px;max-width:46ch;margin:14px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero .pic{align-self:stretch;display:flex;align-items:flex-end}
+.hero .pic img{width:100%;height:100%;max-height:760px;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.hero .cut{bottom:0}
+.next{margin-top:28px;background:rgba(21,20,19,.9);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:18px 20px;max-width:520px}
+.next .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px;align-items:center}
+.next .vs{font:800 clamp(24px,3.4vw,32px)/1.1 var(--hd);text-transform:uppercase;margin:10px 0 12px}
+.next .vs span{color:var(--gold)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cd div{background:var(--bg3);border-radius:8px;text-align:center;padding:8px 4px}
+.cd b{display:block;font:800 30px/1 var(--hd);color:var(--gold2);font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;max-height:420px;margin:0 -20px}.hero .pic img{max-height:420px}.hero .txt{padding:10px 0 100px}}
+</style>
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="txt">
+      <img class="logo" src="img/logo.webp" alt="Desertores Unidos">
+      <div class="kick">Regreso a la competencia</div>
+      <h1 id="hTit">De vuelta a las canchas</h1>
+      <p id="hBaj">Volvimos a competir. Empezamos en el torneo ESEGE. Nos vemos en la cancha.</p>
+      <div class="btns"><a class="btn fill" href="#partidos">Ver calendario</a><a class="btn" href="#plantel">Conocer al plantel</a></div>
+      <div class="next" id="next"></div>
+    </div>
+    <div class="pic"><img src="img/equipo.webp" alt="Jugadores de Desertores Unidos ESP con la camiseta del club"></div>
+  </div>
+  <div class="cut"></div>
+</header>
+
+<style>
+.agenda{background:var(--wine);padding:0}
+.agenda .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.agenda div{padding:22px 16px;border-left:1px solid rgba(241,237,228,.15)}
+.agenda div:first-child{border-left:0;padding-left:0}
+.agenda small{display:block;font:700 14px/1 var(--hd);text-transform:uppercase;color:#e8c7cc}
+.agenda b{display:block;font:800 clamp(24px,3.4vw,36px)/1.05 var(--hd);text-transform:uppercase;margin-top:6px}
+.agenda span{font-size:14px;color:#f1dfe2}
+@media(max-width:640px){.agenda .wrap{grid-template-columns:1fr}.agenda div{border-left:0;border-top:1px solid rgba(241,237,228,.15);padding:14px 0}.agenda div:first-child{border-top:0}}
+</style>
+<div class="agenda"><div class="wrap" id="agenda"></div></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;margin-top:26px}
+.fx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.fx:first-child{border-top:0}
+.fx .d{text-align:center;background:var(--bg3);border-radius:8px;padding:8px 4px}
+.fx .d b{display:block;font:800 26px/1 var(--hd);color:var(--gold2)}
+.fx .d small{font-size:13px;color:var(--mute);text-transform:uppercase}
+.fx .r{font:700 20px/1.15 var(--hd);text-transform:uppercase}
+.fx .c{font-size:14px;color:var(--mute)}
+.fx .side{display:grid;gap:6px;justify-items:end}
+.st-b{font:700 13px/1 var(--hd);text-transform:uppercase;padding:6px 8px;border-radius:4px;border:1px solid var(--line);color:var(--mute)}
+.st-b.live{background:var(--red);border-color:var(--red);color:#fff}
+.st-b.off{text-decoration:line-through}
+.lnk{font-size:14px;font-weight:700}
+.res{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.wdl{width:38px;height:38px;border-radius:6px;display:grid;place-items:center;font:800 18px/1 var(--hd);color:#fff}
+.W{background:var(--ok)}.D{background:#6d665c}.L{background:var(--red)}
+.res .sc{font:800 24px/1 var(--hd);font-variant-numeric:tabular-nums;text-align:right}
+.form{display:flex;gap:6px}.form .wdl{width:28px;height:28px;font-size:15px}
+.lg{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.lg th{font:700 14px/1 var(--hd);text-transform:uppercase;color:var(--mute);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.lg td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lg th:nth-child(2),.lg td:nth-child(2){text-align:left}
+.lg tr.me td{color:var(--gold2);font-weight:700}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section id="partidos">
+  <div class="wrap">
+    <h2>Partidos</h2>
+    <p class="lead">Calendario y resultados por torneo. Fechas y horas en hora de Perú.</p>
+    <div class="chips" id="compF" style="margin-top:22px"></div>
+    <div class="two">
+      <div class="card"><h3>Próximas fechas</h3><div id="fixtures"></div></div>
+      <div class="card"><h3>Resultados <span class="form" id="form"></span></h3><div id="results"></div>
+        <h3 style="margin-top:26px" id="ligaN">Tabla</h3>
+        <table class="lg"><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead><tbody id="liga"></tbody></table>
+      </div>
+    </div>
+    <p class="sample" data-s>Rivales, fechas y cifras de ejemplo. Se cambian desde el panel.</p>
+  </div>
+</section>
+
+<style>
+#convocatoria{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.conv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;margin-top:30px;align-items:start}
+.pitch{position:relative;aspect-ratio:68/100;max-height:760px;width:100%;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(180deg,#1b3d22 0 10%,#1f4527 10% 20%);border:2px solid #2f5c37}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%}
+.pl{position:absolute;transform:translate(-50%,-50%);text-align:center;width:min(112px,23%)}
+.pl .sh{width:46px;height:46px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#0d0d0d 0 55%,var(--wine) 55%);border:2px solid var(--gold);display:grid;place-items:center;font:800 19px/1 var(--hd);color:var(--gold2);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.pl .nm{margin-top:5px;font:700 13px/1.1 var(--hd);text-transform:uppercase;background:rgba(0,0,0,.75);padding:4px 5px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .ps{font-size:13px;color:#cfe8d3}
+.fmt{position:absolute;top:12px;left:12px;font:800 16px/1 var(--hd);background:rgba(0,0,0,.6);padding:7px 10px;border-radius:5px;color:var(--gold2)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.num{font:800 20px/1 var(--hd);color:var(--gold2);text-align:center}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.info div{background:var(--bg3);border-radius:8px;padding:12px}
+.info small{display:block;color:var(--mute);font-size:13px}
+.info b{font:800 21px/1.1 var(--hd);text-transform:uppercase}
+.rule{margin-top:18px;padding:14px;border-left:3px solid var(--red);background:rgba(101,27,41,.3);border-radius:0 8px 8px 0;font-size:15px}
+@media(max-width:860px){.conv{grid-template-columns:1fr}.pitch{max-width:520px;margin:0 auto}}
+@media(max-width:480px){.pl .sh{width:38px;height:38px;font-size:16px}.pl .ps{display:none}}
+</style>
+<section id="convocatoria">
+  <div class="wrap">
+    <h2>Convocatoria</h2>
+    <p class="lead" id="convLead">Once inicial y suplentes para la próxima fecha.</p>
+    <div class="conv">
+      <div class="pitch" id="pitch">
+        <svg viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".4"><rect x="2" y="2" width="64" height="96"/><line x1="2" y1="50" x2="66" y2="50"/><circle cx="34" cy="50" r="9"/><rect x="15" y="2" width="38" height="16"/><rect x="25" y="2" width="18" height="6"/><rect x="15" y="82" width="38" height="16"/><rect x="25" y="92" width="18" height="6"/></svg>
+        <div class="fmt" id="fmt"></div><div id="xi"></div>
+      </div>
+      <div class="card">
+        <div class="info" id="convInfo"></div>
+        <h3>Suplentes</h3>
+        <ul class="list" id="bench"></ul>
+        <div class="rule" id="convNote"></div>
+        <button class="btn" style="margin-top:16px;width:100%" id="copyConv" type="button">Copiar para WhatsApp o Discord</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:22px}
+.pc{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#1c1917 0%,#0f0e0d 60%);border:1px solid var(--line);padding:18px 16px 16px;min-height:230px;display:flex;flex-direction:column}
+.pc::before{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;background:linear-gradient(135deg,transparent 40%,var(--wine) 40% 68%,transparent 68%,transparent 72%,rgba(241,237,228,.5) 72% 74%,transparent 74%)}
+.pc .big{font:800 72px/.9 var(--hd);color:var(--gold)}
+.pc .t{font:800 21px/1.1 var(--hd);text-transform:uppercase;margin-top:auto;position:relative;overflow-wrap:anywhere}
+.pc .p{display:flex;gap:8px;align-items:center;margin-top:6px;position:relative;color:var(--mute);font-size:14px}
+.pc .cap{position:absolute;top:16px;right:14px;font:800 14px/1 var(--hd);background:var(--gold);color:#0d0d0d;padding:5px 7px;border-radius:4px}
+.pc .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;position:relative}
+.pc .mini span{background:rgba(255,255,255,.05);border-radius:6px;padding:6px 4px;text-align:center;font-size:13px;color:var(--mute)}
+.pc .mini b{display:block;font:800 18px/1 var(--hd);color:var(--ink)}
+</style>
+<section id="plantel">
+  <div class="wrap">
+    <h2>Plantel</h2>
+    <p class="lead">Alias, dorsal, posición y lo que llevamos en partidos oficiales.</p>
+    <div class="chips" id="posF" style="margin-top:22px"></div>
+    <div class="squad" id="squad"></div>
+    <p class="sample" data-s>Salvo JUANJO9925, los alias son de ejemplo.</p>
+  </div>
+</section>
+
+<style>
+#estadisticas{background:var(--bg2)}
+.leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.ld{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.ld small{color:var(--mute);font-size:14px}
+.ld b{display:block;font:800 52px/1 var(--hd);color:var(--gold2);margin:6px 0 2px}
+.ld span{font:700 17px/1.1 var(--hd);text-transform:uppercase}
+.st{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px;min-width:720px}
+.st th{font:700 15px/1 var(--hd);text-transform:uppercase;color:var(--mute);padding:0;border-bottom:1px solid var(--line);text-align:right}
+.st th button{all:unset;cursor:pointer;display:block;padding:12px 8px;text-align:inherit;width:100%;box-sizing:border-box}
+.st th button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.st th[aria-sort] button{color:var(--gold2)}
+.st th:nth-child(-n+3),.st td:nth-child(-n+3){text-align:left}
+.st td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.st td.tg{font-weight:700}
+.nt{display:inline-block;min-width:40px;text-align:center;padding:3px 6px;border-radius:4px;font-weight:700}
+@media(max-width:860px){.leaders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="estadisticas">
+  <div class="wrap">
+    <h2>Rendimiento oficial</h2>
+    <p class="lead">Se suma solo lo de partidos oficiales finalizados. Toca una columna para ordenar.</p>
+    <div class="leaders" id="leaders"></div>
+    <div class="scroll"><table class="st"><thead><tr id="statHead"></tr></thead><tbody id="statBody"></tbody></table></div>
+    <p class="sample" data-s>Cifras de ejemplo.</p>
+  </div>
+</section>
+
+<style>
+.bono{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin-top:30px;align-items:start}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.rl li:first-child{border-top:0}
+.rl b{font:800 20px/1 var(--hd);color:var(--gold2)}
+.rl b.neg{color:#ff7b82}
+.pool{margin-top:18px;background:linear-gradient(135deg,var(--wine),#3a0f18);border-radius:10px;padding:18px}
+.pool small{color:#e8c7cc}
+.pool b{display:block;font:800 40px/1 var(--hd);margin-top:4px}
+.rk{display:grid;grid-template-columns:34px minmax(0,1fr) 84px;gap:12px;align-items:center;padding:9px 0}
+.rk .bar{height:30px;background:var(--bg3);border-radius:6px;position:relative;overflow:hidden}
+.rk .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--wine2),var(--gold));border-radius:6px}
+.rk .bar span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:700 15px/1 var(--hd);text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 2px #000}
+.rk .pt{font:800 22px/1 var(--hd);text-align:right;display:block;font-variant-numeric:tabular-nums}
+.rk.out{opacity:.45}
+.rk .prize{display:block;font-size:13px;color:var(--gold2);text-align:right}
+select,input,textarea{font:16px "DM Sans",sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);width:100%}
+textarea{padding:10px 12px;min-height:90px;resize:vertical}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);border-color:var(--gold)}
+input[type=checkbox],input[type=radio]{width:22px;min-height:22px;height:22px;accent-color:var(--gold);padding:0}
+@media(max-width:860px){.bono{grid-template-columns:1fr}}
+</style>
+<section id="bonos">
+  <div class="wrap">
+    <h2>Sistema de bonos</h2>
+    <p class="lead">El bono no se reparte a dedo. Cada acción en partido oficial suma o resta, y los tres primeros del mes se llevan la bolsa.</p>
+    <div class="bono">
+      <div class="card"><h3>Cómo se puntúa</h3><ul class="rl" id="rules"></ul><div class="pool" id="pool"></div></div>
+      <div class="card"><h3>Ranking <select id="mes" style="width:auto;min-width:170px" aria-label="Mes del ranking"></select></h3><div id="rank"></div><p class="sample" id="rankNote"></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#club{background:var(--bg2)}
+.kit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:34px;align-items:center}
+.kit img{border-radius:14px;border:1px solid var(--line)}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.vals div{border-top:3px solid var(--gold);padding-top:12px}
+.vals b{font:800 21px/1.1 var(--hd);text-transform:uppercase}
+.vals p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.tl{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--line)}
+.tl div{padding:18px 18px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.tl b{font:800 26px/1.05 var(--hd);color:var(--gold2);text-transform:uppercase}
+.tl p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.kit{grid-template-columns:1fr}.tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--line)}.tl div{padding:0 0 22px 22px}.tl div::before{top:4px;left:-8px}}
+</style>
+<section id="club">
+  <div class="wrap">
+    <div class="kit">
+      <img src="img/kit.webp" alt="Camiseta negra, granate y dorada de Desertores Unidos ESP, frente y espalda">
+      <div>
+        <h2>El club</h2>
+        <p class="lead">Somos un club de fútbol virtual competitivo. Construimos nuestra identidad desde el juego en equipo y la presencia constante en ligas.</p>
+        <div class="vals">
+          <div><b>Competitivos</b><p>Cada fecha se juega para ganar.</p></div>
+          <div><b>Unidos</b><p>Ganamos y perdemos como equipo.</p></div>
+          <div><b>Respetuosos</b><p>Con los rivales, dentro y fuera de la cancha.</p></div>
+          <div><b>Por mérito</b><p>Juega quien rinde. Las estadísticas deciden.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="tl">
+      <div><b>Dos años en Clubes Pro</b><p>Nacimos compitiendo y construimos un grupo.</p></div>
+      <div><b>Una pausa</b><p>Paramos para volver mejor preparados.</p></div>
+      <div><b>De vuelta a las canchas</b><p>Regresamos en FC 27, empezando por el torneo ESEGE.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.join{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:34px;align-items:center}
+.join .ph img{border-radius:14px;max-height:620px;width:100%;object-fit:cover;object-position:top}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.req{list-style:none;padding:0;margin:18px 0}
+.req li{padding:11px 0 11px 30px;border-top:1px solid var(--line);position:relative}
+.req li::before{content:"";position:absolute;left:4px;top:18px;width:11px;height:11px;background:var(--gold);transform:rotate(45deg)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.full{grid-column:1/-1}
+#out{display:none;margin-top:14px;padding:14px;border-radius:8px;background:var(--bg3);border:1px solid var(--line);font-size:15px;white-space:pre-wrap}
+@media(max-width:860px){.join{grid-template-columns:1fr}.join .ph{max-width:420px}.fgrid{grid-template-columns:1fr}}
+</style>
+<section id="comunidad">
+  <div class="wrap join">
+    <div class="ph"><img src="img/jugador.webp" alt="Jugador de Desertores Unidos ESP señalando el escudo"></div>
+    <div>
+      <h2>Comunidad</h2>
+      <p class="lead">Síguenos, únete a la comunidad o escríbenos para alianzas. ¿Quieres jugar? Haz la prueba.</p>
+      <div class="soc" id="soc"></div>
+      <h3 style="font-size:26px;margin-top:8px">Únete al plantel</h3>
+      <ul class="req">
+        <li>Disponibilidad para las fechas oficiales por la noche.</li>
+        <li>Micrófono activo y respeto en el canal de voz.</li>
+        <li>Conexión estable y la misma plataforma que el club.</li>
+        <li>Dos partidos de prueba antes de entrar al plantel.</li>
+      </ul>
+      <form class="fgrid" id="tryout">
+        <label>Alias<input id="fTag" required autocomplete="off"></label>
+        <label>Posición<select id="fPos"></select></label>
+        <label>Plataforma<select id="fPlat"><option>PlayStation 5</option><option>Xbox Series</option><option>PC</option></select></label>
+        <label>Disponibilidad<select id="fDisp"><option>Todos los días</option><option>Entre semana</option><option>Fines de semana</option></select></label>
+        <button class="btn fill full" type="submit">Preparar solicitud</button>
+      </form>
+      <div id="out"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:6px solid var(--wine);background:#080808;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer img{width:64px}
+footer p{margin:0;color:var(--mute);font-size:14px}
+footer .lema{font:800 26px/1 var(--hd);text-transform:uppercase;color:var(--gold2)}
+</style>
+<footer>
+  <div class="wrap">
+    <div style="display:flex;gap:14px;align-items:center"><img src="img/escudo.webp" alt=""><div><div class="lema">El rugido nos une.</div><p id="ft">Desertores Unidos ESP · Fútbol virtual competitivo</p></div></div>
+    <p id="src"></p>
+  </div>
+</footer>
+
+<style>
+#adm{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto}
+#adm[hidden]{display:none}
+.ah{position:sticky;top:0;z-index:2;background:#0a0a0a;border-bottom:1px solid var(--line)}
+.ah .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.ah h2{font-size:28px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;order:1}
+@media(max-width:900px){.tabs{order:3;flex-basis:100%}}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:transparent;color:var(--mute);font:700 17px/1 var(--hd);text-transform:uppercase;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--wine);color:var(--ink)}
+.ab{padding:28px 0 80px}
+.ab h3{font-size:26px;margin:0 0 14px}
+.arow{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.arow:first-child{border-top:0}
+.arow small{color:var(--mute)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pt2{width:100%;border-collapse:collapse;min-width:640px}
+.pt2 th{font:700 14px/1 var(--hd);text-transform:uppercase;color:var(--mute);text-align:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.pt2 td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
+.pt2 td:first-child,.pt2 th:first-child{text-align:left}
+.pt2 input[type=number]{width:72px;text-align:center;padding:0 4px}
+.pt2 tr.off td{opacity:.5}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.warn{padding:14px;border-radius:8px;background:rgba(181,31,39,.18);border:1px solid var(--red);margin-bottom:18px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#0d0d0d;padding:12px 18px;border-radius:8px;font-weight:700;display:none;max-width:90vw}
+@media(max-width:700px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.arow{grid-template-columns:80px minmax(0,1fr) auto}.arow .hide-s{display:none}}
+</style>
+<div id="adm" hidden role="dialog" aria-label="Panel de administración">
+  <div class="ah"><div class="wrap">
+    <img src="img/escudo.webp" alt="" style="width:40px">
+    <h2>Panel</h2>
+    <button class="btn ghost sm" id="admClose" type="button" style="margin-left:auto;order:2">Cerrar</button>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div></div>
+  <div class="wrap ab" id="ab"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>typeof u==='string'&&/^https:\/\//i.test(u.trim());
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA=['dom','lun','mar','mié','jue','vie','sáb'];
+const POS=['POR','DFC','LI','LD','MCD','MC','MCO','MI','MD','EI','ED','DC'];
+const LINE={POR:'Porteros',DFC:'Defensas',LI:'Defensas',LD:'Defensas',MCD:'Medios',MC:'Medios',MCO:'Medios',MI:'Medios',MD:'Medios',EI:'Delanteros',ED:'Delanteros',DC:'Delanteros'};
+const COMPS=['ESEGE','AMC','VPA','LPC','Amistoso'];
+const ESTADOS=['Programado','En vivo','Finalizado','Aplazado','Cancelado'];
+const REGLAS=[['pj','Partido oficial jugado'],['g','Gol'],['a','Asistencia'],['mvp','MVP del partido'],['vi','Valla invicta (POR y defensas)'],['aus','Ausencia sin avisar']];
+const FORM={'4-3-3':{c:[[50,90],[14,70],[37,74],[63,74],[86,70],[25,49],[50,57],[75,49],[17,24],[50,15],[83,24]],r:['POR','LI','DFC','DFC','LD','MC','MCD','MC','EI','DC','ED']},
+ '4-4-2':{c:[[50,90],[14,70],[37,74],[63,74],[86,70],[14,46],[38,52],[62,52],[86,46],[36,18],[64,18]],r:['POR','LI','DFC','DFC','LD','MI','MC','MC','MD','DC','DC']},
+ '3-5-2':{c:[[50,90],[25,73],[50,76],[75,73],[10,48],[32,54],[50,42],[68,54],[90,48],[36,18],[64,18]],r:['POR','DFC','DFC','DFC','MI','MC','MCO','MC','MD','DC','DC']},
+ '4-2-3-1':{c:[[50,90],[14,70],[37,74],[63,74],[86,70],[36,58],[64,58],[16,34],[50,38],[84,34],[50,14]],r:['POR','LI','DFC','DFC','LD','MCD','MCD','EI','MCO','ED','DC']}};
+
+// ---------- estado ----------
+const S={club:{},conv:{},jug:{},par:{}};
+const GH={owner:'juanko15tokyo',repo:'desertores-unidos-esp',branch:'main',path:'datos.json'};
+let loaded=false;
+const load=o=>{o=o||{};S.club=o.club||{};S.conv=o.conv||{};S.jug=o.jugadores||{};S.par=o.partidos||{}};
+const dump=()=>({club:S.club,conv:S.conv,jugadores:S.jug,partidos:S.par});
+
+// ---------- utilidades ----------
+const pDate=s=>{const[y,m,d]=String(s||'').split('-').map(Number);return{y,m,d}};
+const tOf=m=>{const{y,m:mo,d}=pDate(m.fecha);const[h,mi]=String(m.hora||'00:00').split(':').map(Number);return Date.UTC(y,(mo||1)-1,d||1,(h||0)+5,mi||0)}; // hora Perú (UTC-5)
+const dowOf=m=>{const{y,m:mo,d}=pDate(m.fecha);return new Date(Date.UTC(y,mo-1,d)).getUTCDay()};
+const dTxt=m=>{const{m:mo,d}=pDate(m.fecha);return `${DIA[dowOf(m)]} ${d} ${MES[mo-1]}`};
+const matches=()=>Object.entries(S.par).map(([id,m])=>({...m,id,t:tOf(m)})).sort((a,b)=>a.t-b.t);
+const oficial=m=>m.comp!=='Amistoso';
+const upcoming=()=>{const n=Date.now();return matches().filter(m=>!['Finalizado','Cancelado'].includes(m.estado)&&m.t>n-3*36e5)};
+const finished=()=>matches().filter(m=>m.estado==='Finalizado').reverse();
+const R=()=>Object.assign({pj:1,g:3,a:2,mvp:5,vi:3,aus:-5},S.club.reglas||{});
+const res=m=>m.gf>m.gc?'W':m.gf<m.gc?'L':'D',LAB={W:'G',D:'E',L:'P'};
+const players=()=>Object.entries(S.jug).map(([id,p])=>({...p,id}));
+const agg=(filter=()=>true)=>{
+  const o={};players().forEach(p=>o[p.id]={...p,pj:0,g:0,a:0,mvp:0,vi:0,aus:0,ns:[]});
+  finished().filter(m=>oficial(m)&&filter(m)).forEach(m=>Object.entries(m.stats||{}).forEach(([pid,s])=>{const x=o[pid];if(!x)return;
+    if(s.j){x.pj++;x.g+=+s.g||0;x.a+=+s.a||0;x.mvp+=+s.mvp||0;x.vi+=+s.vi||0;if(+s.nota)x.ns.push(+s.nota)}if(s.aus)x.aus++}));
+  const r=R();return Object.values(o).map(x=>({...x,ga:x.g+x.a,nota:x.ns.length?x.ns.reduce((a,b)=>a+b,0)/x.ns.length:0,pts:REGLAS.reduce((s,[k])=>s+(x[k]||0)*(+r[k]||0),0)}));
+};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3200)};
+
+// ---------- portada ----------
+let cdTimer;
+const rHero=()=>{
+  $('#hTit').textContent=S.club.titular||'De vuelta a las canchas';
+  $('#hBaj').textContent=S.club.bajada||'';
+  const nx=upcoming()[0];clearInterval(cdTimer);
+  if(!nx){$('#next').innerHTML='<div class="vs">Calendario por anunciar</div>';return}
+  const vs=nx.local?`Desertores <span>vs</span> ${esc(nx.rival)}`:`${esc(nx.rival)} <span>vs</span> Desertores`;
+  $('#next').innerHTML=`<div class="meta"><span class="tag">${nx.estado==='En vivo'?'En vivo ahora':'Próximo partido'}</span><span>${esc(nx.comp)} · ${esc(nx.fase)}</span></div><div class="vs">${vs}</div><div class="cd" id="cd"></div><div class="meta" style="margin-top:10px"><span>${dTxt(nx)} · ${esc(nx.hora)} hora Perú</span>${okUrl(nx.url)?`<a class="lnk" href="${esc(nx.url)}" target="_blank" rel="noopener">Ver transmisión</a>`:''}</div>`;
+  const tick=()=>{const e=$('#cd');if(!e)return;let s=Math.max(0,(nx.t-Date.now())/1e3);const v=[Math.floor(s/864e2),Math.floor(s%864e2/36e2),Math.floor(s%36e2/60),Math.floor(s%60)];
+    e.innerHTML=v.map((n,i)=>`<div><b>${String(n).padStart(2,'0')}</b><small>${['días','horas','min','seg'][i]}</small></div>`).join('')};
+  tick();cdTimer=setInterval(tick,1000);
+};
+const rAgenda=()=>{const c=(S.club.circuitos||[]).filter(x=>x&&x.n);
+  $('#agenda').innerHTML=c.map((x,i)=>`<div><small>${i?'Agenda competitiva':'Agenda competitiva'}</small><b>${esc(x.n)}</b><span>${esc(x.d)}</span></div>`).join('');
+  $('.agenda').hidden=!c.length};
+
+// ---------- partidos ----------
+let compSel='Todos';
+const rPartidos=()=>{
+  const all=matches(),comps=['Todos',...new Set(all.map(m=>m.comp).filter(Boolean))];
+  if(!comps.includes(compSel))compSel='Todos';
+  $('#compF').innerHTML=comps.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===compSel}">${esc(c)}</button>`).join('');
+  const f=m=>compSel==='Todos'||m.comp===compSel;
+  const up=upcoming().filter(f),fin=finished().filter(f);
+  $('#fixtures').innerHTML=up.map(m=>{const{m:mo,d}=pDate(m.fecha);const cls=m.estado==='En vivo'?'live':['Aplazado','Cancelado'].includes(m.estado)?'off':'';
+    return `<div class="fx"><div class="d"><b>${d}</b><small>${MES[mo-1]}</small></div><div><div class="r">vs ${esc(m.rival)}</div><div class="c">${esc(m.comp)} · ${esc(m.fase)} · ${DIA[dowOf(m)]} ${esc(m.hora)} (Perú)</div></div><div class="side"><span class="st-b ${cls}">${esc(m.estado)}</span><span class="c">${m.local?'Local':'Visita'}</span>${okUrl(m.url)?`<a class="lnk" href="${esc(m.url)}" target="_blank" rel="noopener">Ver transmisión</a>`:''}</div></div>`}).join('')||'<p class="empty">Sin fechas programadas por ahora.</p>';
+  $('#form').innerHTML=fin.slice(0,5).reverse().map(m=>`<span class="wdl ${res(m)}" title="${esc(m.rival)}">${LAB[res(m)]}</span>`).join('');
+  $('#results').innerHTML=fin.slice(0,6).map(m=>{const sc=m.local?`${m.gf}-${m.gc}`:`${m.gc}-${m.gf}`;
+    return `<div class="res"><span class="wdl ${res(m)}">${LAB[res(m)]}</span><div><div style="font:700 18px/1.1 var(--hd);text-transform:uppercase">${m.local?'DU vs '+esc(m.rival):esc(m.rival)+' vs DU'}</div><div style="font-size:14px;color:var(--mute)">${esc(m.comp)} · ${esc(m.fase)} · ${dTxt(m)}${okUrl(m.url)?` · <a href="${esc(m.url)}" target="_blank" rel="noopener">Ver resultado</a>`:''}</div></div><span class="sc">${esc(sc)}</span></div>`}).join('')||'<p class="empty">Aún no hay resultados.</p>';
+  const lg=S.club.liga||[];$('#ligaN').textContent=S.club.ligaNombre||'Tabla';
+  $('#ligaN').hidden=$('.lg').hidden=!lg.length;
+  $('#liga').innerHTML=lg.map((t,i)=>`<tr class="${t.yo?'me':''}"><td>${i+1}</td><td>${esc(t.eq)}</td><td>${esc(t.pj)}</td><td>${+t.dg>0?'+':''}${esc(t.dg)}</td><td><b>${esc(t.pts)}</b></td></tr>`).join('');
+};
+$('#compF').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){compSel=b.dataset.c;rPartidos()}});
+
+// ---------- convocatoria ----------
+const convText=()=>{const C=S.conv,m=S.par[C.partido],J=S.jug;const p=id=>J[id]?`${J[id].dorsal} · ${J[id].alias} (${J[id].pos})`:'—';
+  return ['*CONVOCATORIA · DESERTORES UNIDOS ESP*',m?`vs ${m.rival} · ${m.comp} · ${m.fase}`:'',m?`${dTxt(m)} · conexión ${C.conexion||'—'} · inicio ${m.hora} (hora Perú)`:'','',`*Titulares (${C.formacion||'4-3-3'})*`,...(C.titulares||[]).map(p),'','*Suplentes*',...(C.suplentes||[]).map(p),'',C.nota||'','El rugido nos une.'].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')};
+const rConv=()=>{
+  const C=S.conv||{},F=FORM[C.formacion]||FORM['4-3-3'],m=S.par[C.partido],J=S.jug;
+  $('#fmt').textContent=C.formacion||'4-3-3';
+  $('#xi').innerHTML=(C.titulares||[]).map((id,i)=>{const p=J[id];const[x,y]=F.c[i]||[50,50];if(!p)return '';
+    return `<div class="pl" style="left:${x}%;top:${y}%"><div class="sh">${esc(p.dorsal)}</div><div class="nm">${esc(p.alias)}</div><div class="ps">${esc(F.r[i])}</div></div>`}).join('');
+  $('#bench').innerHTML=(C.suplentes||[]).filter(id=>J[id]).map(id=>{const p=J[id];return `<li><span class="num">${esc(p.dorsal)}</span><span>${esc(p.alias)}</span><span class="pos">${esc(p.pos)}</span></li>`}).join('')||'<li class="empty">Sin suplentes.</li>';
+  $('#convLead').textContent=m?`Once inicial y suplentes contra ${m.rival} (${m.comp} · ${m.fase}).`:'La convocatoria se publica antes de cada fecha.';
+  $('#convInfo').innerHTML=m?`<div><small>Rival</small><b>${esc(m.rival)}</b></div><div><small>Fecha</small><b>${dTxt(m)}</b></div><div><small>Conexión</small><b>${esc(C.conexion||'—')}</b></div><div><small>Inicio (Perú)</small><b>${esc(m.hora)}</b></div>`:'';
+  $('#convNote').textContent=C.nota||'';$('#convNote').hidden=!C.nota;
+};
+$('#copyConv').addEventListener('click',async e=>{const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(convText());b.textContent='Copiada. Pégala en el grupo'}catch{b.textContent='No se pudo copiar aquí'}
+  setTimeout(()=>b.textContent='Copiar para WhatsApp o Discord',2500)});
+
+// ---------- plantel ----------
+let lineSel='Todos';
+const rPlantel=()=>{const lines=['Todos','Porteros','Defensas','Medios','Delanteros'];
+  $('#posF').innerHTML=lines.map(l=>`<button class="chip" type="button" data-l="${l}" aria-pressed="${l===lineSel}">${l}</button>`).join('');
+  const A=Object.fromEntries(agg().map(x=>[x.id,x]));
+  $('#squad').innerHTML=players().filter(p=>p.activo!==false).sort((a,b)=>POS.indexOf(a.pos)-POS.indexOf(b.pos)||a.dorsal-b.dorsal).filter(p=>lineSel==='Todos'||LINE[p.pos]===lineSel).map(p=>{const x=A[p.id]||{};const gk=p.pos==='POR';
+    return `<article class="pc">${p.cap?'<span class="cap">C</span>':''}<div class="big">${esc(p.dorsal)}</div><div class="t">${esc(p.alias)}</div><div class="p"><span class="pos">${esc(p.pos)}</span>${esc(LINE[p.pos]||'')}</div><div class="mini"><span><b>${x.pj||0}</b>PJ</span><span><b>${gk?x.vi||0:x.g||0}</b>${gk?'VI':'Goles'}</span><span><b>${x.nota?x.nota.toFixed(1):'—'}</b>Nota</span></div></article>`}).join('')||'<p class="empty">El plantel se anuncia pronto.</p>';
+};
+$('#posF').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){lineSel=b.dataset.l;rPlantel()}});
+
+// ---------- estadísticas ----------
+const COLS=[['dorsal','#'],['alias','Jugador'],['pos','Pos'],['pj','PJ'],['g','G'],['a','A'],['ga','G+A'],['mvp','MVP'],['vi','VI'],['aus','Aus.'],['nota','Nota'],['pts','Pts bono']];
+let sk='pts',sd=-1;
+const ntc=v=>v>=8?'background:#2e7d4b':v>=7?'background:#5a6b2a':v>0?'background:#6d4a1e':'background:#333';
+const rStats=()=>{const A=agg().filter(x=>x.activo!==false);
+  const top=(k,f=x=>x)=>{const p=[...A].sort((a,b)=>b[k]-a[k])[0];return p&&p[k]?`<b>${f(p[k])}</b><span>${esc(p.alias)}</span>`:'<b>—</b><span>Sin datos</span>'};
+  $('#leaders').innerHTML=[['g','Goleador'],['a','Asistidor'],['mvp','Más MVP'],['nota','Mejor nota']].map(([k,t])=>`<div class="ld"><small>${t}</small>${top(k,k==='nota'?v=>v.toFixed(1):v=>v)}</div>`).join('');
+  $('#statHead').innerHTML=COLS.map(([k,t])=>`<th ${k===sk?`aria-sort="${sd<0?'descending':'ascending'}"`:''}><button type="button" data-k="${k}">${t}${k===sk?(sd<0?' ↓':' ↑'):''}</button></th>`).join('');
+  $('#statBody').innerHTML=[...A].sort((a,b)=>{const x=a[sk],y=b[sk];return(typeof x==='string'?x.localeCompare(y):(x||0)-(y||0))*sd}).map(p=>`<tr><td>${esc(p.dorsal)}</td><td class="tg">${esc(p.alias)}${p.cap?' <span class="pos" style="background:var(--gold);color:#0d0d0d">C</span>':''}</td><td>${esc(p.pos)}</td><td>${p.pj}</td><td>${p.g}</td><td>${p.a}</td><td>${p.ga}</td><td>${p.mvp}</td><td>${p.vi}</td><td style="color:${p.aus?'#ff7b82':'inherit'}">${p.aus}</td><td><span class="nt" style="${ntc(p.nota)}">${p.nota?p.nota.toFixed(1):'—'}</span></td><td><b style="color:var(--gold2)">${p.pts}</b></td></tr>`).join('');
+};
+$('#statHead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k===sk)sd=-sd;else{sk=k;sd=['alias','pos','dorsal'].includes(k)?1:-1}rStats()});
+
+// ---------- bonos ----------
+let mesSel='';
+const rBono=()=>{const r=R(),B=Object.assign({monto:0,moneda:'COP',reparto:[50,30,20]},S.club.bolsa||{}),min=+S.club.notaMinima||0;
+  const money=v=>Number(v).toLocaleString('es-CO')+' '+(B.moneda||'');
+  $('#rules').innerHTML=REGLAS.map(([k,t])=>`<li><span>${t}</span><b class="${r[k]<0?'neg':''}">${r[k]>0?'+':''}${esc(r[k])}</b></li>`).join('')+`<li><span>Nota media mínima para optar</span><b>${min.toFixed(1)}</b></li>`;
+  $('#pool').innerHTML=`<small>Bolsa del mes</small><b>${esc(money(B.monto||0))}</b><small>Reparto: ${(B.reparto||[]).map((p,i)=>`${i+1}º ${esc(p)}%`).join(' · ')}</small>`;
+  const months=[...new Set(finished().filter(oficial).map(m=>String(m.fecha).slice(0,7)))].sort().reverse();
+  if(!months.includes(mesSel))mesSel=months[0]||'';
+  $('#mes').innerHTML=months.map(k=>{const[y,m]=k.split('-');return `<option value="${esc(k)}" ${k===mesSel?'selected':''}>${MESL[m-1]} ${y}</option>`}).join('')||'<option>Sin partidos</option>';
+  const rk=agg(m=>String(m.fecha).startsWith(mesSel)).filter(x=>x.pj||x.aus).sort((a,b)=>b.pts-a.pts);
+  const mx=Math.max(1,...rk.map(x=>x.pts));let place=0;
+  $('#rank').innerHTML=rk.slice(0,10).map((p,i)=>{const ok=p.nota>=min&&p.pj>0;const pl=ok?++place:0;const share=ok&&B.reparto&&pl<=B.reparto.length?money(Math.round((B.monto||0)*B.reparto[pl-1]/100)):'';
+    return `<div class="rk ${ok?'':'out'}"><span class="pos" style="text-align:center">${i+1}</span><div class="bar"><i style="width:${Math.max(4,p.pts/mx*100)}%"></i><span>${esc(p.alias)}</span></div><div><span class="pt">${p.pts}</span>${share?`<span class="prize">${esc(share)}</span>`:''}</div></div>`}).join('')||'<p class="empty">Aún no hay partidos oficiales finalizados.</p>';
+  $('#rankNote').textContent=`Se calcula solo con el rendimiento cargado en cada partido. En gris, quien no llega a la nota media mínima de ${min.toFixed(1)} en el mes.${S.club.ejemplo?' Monto y cifras de ejemplo.':''}`;
+};
+$('#mes').addEventListener('change',e=>{mesSel=e.target.value;rBono()});
+
+// ---------- comunidad ----------
+const rCom=()=>{const n=S.club.redes||{};const L=[['instagram','Instagram'],['tiktok','TikTok'],['whatsapp','Comunidad de WhatsApp'],['discord','Discord']].filter(([k])=>okUrl(n[k]));
+  $('#soc').innerHTML=L.map(([k,t],i)=>`<a class="btn ${k==='whatsapp'?'fill':''}" href="${esc(n[k])}" target="_blank" rel="noopener">${t}</a>`).join('')+(n.correo?`<span class="btn ghost" style="cursor:text;text-transform:none;font:500 16px 'DM Sans'">Alianzas: ${esc(n.correo)}</span>`:'')||`<p class="empty" style="padding:0">Pronto anunciamos nuestros canales oficiales${n.usuario?' como '+esc(n.usuario):''}.</p>`;
+  $('#fPos').innerHTML=POS.map(p=>`<option>${p}</option>`).join('');
+};
+$('#tryout').addEventListener('submit',e=>{e.preventDefault();const n=S.club.redes||{};
+  const t=`Solicitud de prueba · Desertores Unidos ESP\nAlias: ${$('#fTag').value}\nPosición: ${$('#fPos').value}\nPlataforma: ${$('#fPlat').value}\nDisponibilidad: ${$('#fDisp').value}`;
+  const o=$('#out');o.style.display='block';o.textContent=t+`\n\nCopia este mensaje y envíalo por ${okUrl(n.whatsapp)?'la comunidad de WhatsApp':''}${n.correo?' o a '+n.correo:''}${!okUrl(n.whatsapp)&&!n.correo?'nuestros canales oficiales':''}.`;
+  navigator.clipboard?.writeText(t).then(()=>{o.textContent+='\nYa está copiado.'}).catch(()=>{});
+});
+
+const render=()=>{
+  rHero();rAgenda();rPartidos();rConv();rPlantel();rStats();rBono();rCom();
+  document.querySelectorAll('[data-s]').forEach(e=>e.hidden=!S.club.ejemplo);
+  $('#src').innerHTML=loaded?'<a href="#admin" style="color:var(--mute)">Administrar</a>':'Cargando datos…';
+};
+render();
+
+// =====================================================
+// PANEL DE ADMINISTRACIÓN
+// =====================================================
+const TABS=[['partidos','Partidos'],['rend','Rendimiento'],['conv','Convocatoria'],['plantel','Plantel'],['club','Club y bono']];
+let tab='partidos',editing=null;
+const opts=(arr,sel)=>arr.map(([v,t])=>`<option value="${esc(v)}" ${String(v)===String(sel)?'selected':''}>${esc(t)}</option>`).join('');
+const plOpts=sel=>`<option value="">— vacío —</option>`+opts(players().filter(p=>p.activo!==false).sort((a,b)=>a.dorsal-b.dorsal).map(p=>[p.id,`${p.dorsal} · ${p.alias} (${p.pos})`]),sel);
+const mLabel=m=>`${m.fecha} · ${m.comp} · vs ${m.rival}`;
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const clean=o=>JSON.parse(JSON.stringify(o));
+
+// ---- GitHub: token y commits ----
+const TK='du_gh_token';
+const getTk=()=>{try{return localStorage.getItem(TK)||sessionStorage.getItem(TK)||''}catch{return ''}};
+const setTk=(t,keep)=>{try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);if(t)(keep?localStorage:sessionStorage).setItem(TK,t)}catch{}};
+const API=`https://api.github.com/repos/${GH.owner}/${GH.repo}`;
+const hdr=()=>({Authorization:'Bearer '+getTk(),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+const b64=str=>{const by=new TextEncoder().encode(str);let bin='';for(let i=0;i<by.length;i+=8192)bin+=String.fromCharCode.apply(null,by.subarray(i,i+8192));return btoa(bin)};
+let saving=Promise.resolve();
+const commit=msg=>saving=saving.then(async()=>{
+  if(!getTk()){toast('Conecta tu token de GitHub en el panel.');return false}
+  const url=`${API}/contents/${GH.path}`;
+  for(let i=0;i<2;i++){
+    try{
+      const g=await fetch(`${url}?ref=${GH.branch}&t=${Date.now()}`,{headers:hdr(),cache:'no-store'});
+      if(g.status===401){toast('Token inválido o vencido. Vuelve a conectarlo.');return false}
+      const sha=g.ok?(await g.json()).sha:undefined;
+      const p=await fetch(url,{method:'PUT',headers:hdr(),body:JSON.stringify({message:msg,branch:GH.branch,sha,content:b64(JSON.stringify(dump(),null,1)+'\n')})});
+      if(p.ok){toast('Publicado ✓ Se verá en la web en 1 minuto aprox.');return true}
+      if(p.status===403||p.status===404){toast('El token no tiene permiso de escritura en el repositorio.');return false}
+      if(p.status!==409&&p.status!==422){toast('GitHub respondió '+p.status+'. Intenta de nuevo.');return false}
+    }catch(e){toast('Sin conexión con GitHub. Revisa tu internet.');return false}
+  }
+  toast('Conflicto al guardar. Recarga la página e intenta de nuevo.');return false;
+});
+const setPath=(path,data)=>{const[a,b]=path.split('/');if(path==='config/club')S.club=data;else if(path==='config/convocatoria')S.conv=data;else if(a==='jugadores')S.jug[b]=data;else if(a==='partidos')S.par[b]=data};
+const delPath=path=>{const[a,b]=path.split('/');if(a==='jugadores')delete S.jug[b];else if(a==='partidos')delete S.par[b]};
+const MSG={config:'Actualiza configuración',jugadores:'Actualiza plantel',partidos:'Actualiza partido'};
+const save=async(path,data)=>{const prev=clean(dump());setPath(path,clean(data));const ok=await commit(`${MSG[path.split('/')[0]]||'Actualiza datos'} (panel)`);if(!ok){load(prev);render()}return ok};
+const del=async path=>{const prev=clean(dump());delPath(path);const ok=await commit(`Elimina ${path} (panel)`);if(!ok){load(prev);render()}return ok};
+const confirmBtn=(btn,fn)=>{if(btn.dataset.sure){fn()}else{btn.dataset.sure=1;const t=btn.textContent;btn.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{delete btn.dataset.sure;btn.textContent=t},3500)}};
+
+const openAdm=()=>{$('#adm').hidden=false;document.body.style.overflow='hidden';rTabs();rTab()};
+const closeAdm=()=>{$('#admBtn').hidden=!getTk();$('#adm').hidden=true;document.body.style.overflow='';editing=null;if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)};
+$('#admBtn').hidden=!getTk();$('#admBtn').addEventListener('click',openAdm);$('#admClose').addEventListener('click',closeAdm);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#adm').hidden)closeAdm()});
+const rTabs=()=>{$('#tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" type="button" data-t="${k}" aria-selected="${k===tab}">${t}</button>`).join('')};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;editing=null;rTabs();rTab()});
+
+const banner=()=>getTk()?`<div class="hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px">Conectado a GitHub · cada cambio se publica en la web en 1 minuto aprox. <button class="btn sm ghost" type="button" id="tkOut">Desconectar</button></div>`:
+`<div class="warn"><b>Conecta GitHub para guardar.</b> Pega tu token (fine-grained, solo para el repositorio ${GH.repo}, permiso Contents: Read and write).
+<form id="tkF" class="fgrid" style="margin-top:12px"><label class="full">Token<input id="tkI" type="password" autocomplete="off" required placeholder="github_pat_…"></label>
+<label class="chk"><input type="checkbox" id="tkK"> Recordar en este dispositivo</label><button class="btn fill sm" type="submit">Conectar</button></form></div>`;
+const rTab=()=>{const B=$('#ab');B.innerHTML=banner()+({partidos:tPartidos,rend:tRend,conv:tConv,plantel:tPlantel,club:tClub}[tab])();
+  ({partidos:bPartidos,rend:bRend,conv:bConv,plantel:bPlantel,club:bClub}[tab])();
+  $('#tkOut')?.addEventListener('click',()=>{setTk('');rTab();toast('Token borrado de este dispositivo.')});
+  $('#tkF')?.addEventListener('submit',async e=>{e.preventDefault();const t=$('#tkI').value.trim();
+    try{const r=await fetch(API,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});const j=r.ok?await r.json():null;
+      if(!j||!(j.permissions&&j.permissions.push)){toast(r.status===401?'Token inválido.':'Ese token no puede escribir en '+GH.repo+'.');return}
+      setTk(t,$('#tkK').checked);toast('Conectado ✓');rTab()}catch{toast('No se pudo verificar el token.')}});
+  if(!getTk())$('#ab').querySelectorAll('button[type=submit]:not(#tkF button),#rSave,#cSave,#wipe').forEach(b=>b.disabled=true)};
+const busy=()=>!$('#adm').hidden&&(editing||$('#ab').contains(document.activeElement)&&document.activeElement.matches('input,select,textarea'));
+const refreshAdm=()=>{if(!$('#adm').hidden&&!busy())rTab()};
+
+// --- Partidos
+const tPartidos=()=>{
+  if(editing&&editing.t==='m'){const m=editing.id?S.par[editing.id]||{}:{comp:'ESEGE',temporada:S.club.temporada||'',estado:'Programado',local:true,hora:'21:00',fecha:''};
+    return `<h3>${editing.id?'Editar partido':'Nuevo partido'}</h3><form id="mf" class="fgrid">
+    <label>Torneo<input name="comp" list="compL" value="${esc(m.comp)}" required><datalist id="compL">${COMPS.map(c=>`<option value="${c}">`).join('')}</datalist></label>
+    <label>Temporada<input name="temporada" value="${esc(m.temporada)}"></label>
+    <label>Fase o fecha<input name="fase" value="${esc(m.fase)}" placeholder="Grupo A · Fecha 4"></label>
+    <label>Rival<input name="rival" value="${esc(m.rival)}" required></label>
+    <label>Fecha<input type="date" name="fecha" value="${esc(m.fecha)}" required></label>
+    <label>Hora (Perú)<input type="time" name="hora" value="${esc(m.hora)}" required></label>
+    <label>Condición<select name="local">${opts([['1','Local'],['0','Visita']],m.local?'1':'0')}</select></label>
+    <label>Estado<select name="estado">${opts(ESTADOS.map(e=>[e,e]),m.estado)}</select></label>
+    <label>Goles Desertores<input type="number" min="0" name="gf" value="${m.gf??''}"></label>
+    <label>Goles rival<input type="number" min="0" name="gc" value="${m.gc??''}"></label>
+    <label class="full">Enlace de transmisión o resultado (https://)<input type="url" name="url" value="${esc(m.url)}" placeholder="https://"></label>
+    <div class="bar2 full"><button class="btn fill" type="submit">Guardar partido</button><button class="btn ghost" type="button" id="mCancel">Cancelar</button>${editing.id?'<button class="btn danger" type="button" id="mDel">Eliminar</button>':''}</div></form>
+    <p class="hint">Al marcar "Finalizado" con el marcador, el partido pasa a resultados. El rendimiento de cada jugador se carga en la pestaña Rendimiento.</p>`}
+  const all=matches().reverse();
+  return `<div class="bar2" style="margin:0 0 18px"><button class="btn fill" type="button" id="mNew">+ Nuevo partido</button></div><div class="card">${all.map(m=>`<div class="arow"><div><b style="font:800 20px var(--hd)">${esc(m.fecha.slice(8))} ${MES[pDate(m.fecha).m-1]||''}</b><br><small>${esc(m.hora)}</small></div><div><b>vs ${esc(m.rival)}</b><br><small>${esc(m.comp)} · ${esc(m.fase)}</small></div><span class="st-b hide-s">${esc(m.estado)}${m.estado==='Finalizado'?` ${m.gf}-${m.gc}`:''}</span><button class="btn sm ghost" type="button" data-e="${esc(m.id)}">Editar</button></div>`).join('')||'<p class="empty">Todavía no hay partidos.</p>'}</div>`;
+};
+const bPartidos=()=>{
+  $('#mNew')?.addEventListener('click',()=>{editing={t:'m',id:null};rTab()});
+  $('#ab').querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>{editing={t:'m',id:b.dataset.e};rTab()}));
+  $('#mCancel')?.addEventListener('click',()=>{editing=null;rTab()});
+  $('#mDel')?.addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{if(await del('partidos/'+editing.id)){editing=null;rTab()}}));
+  $('#mf')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),id=editing.id||newId('m'),old=S.par[id]||{};
+    const n=k=>f.get(k)===''?null:Math.max(0,parseInt(f.get(k),10)||0);
+    const d={...old,comp:f.get('comp').trim(),temporada:f.get('temporada').trim(),fase:f.get('fase').trim(),rival:f.get('rival').trim(),fecha:f.get('fecha'),hora:f.get('hora'),local:f.get('local')==='1',estado:f.get('estado'),gf:n('gf'),gc:n('gc'),url:f.get('url').trim(),stats:old.stats||{}};
+    if(d.estado==='Finalizado'&&(d.gf==null||d.gc==null)){toast('Pon el marcador para finalizar el partido.');return}
+    if(await save('partidos/'+id,d)){S.par[id]=d;editing=null;render();rTab()}});
+};
+
+// --- Rendimiento
+let rendSel='';
+const tRend=()=>{const ms=matches().reverse();if(!ms.length)return '<p class="empty">Primero crea un partido.</p>';
+  if(!S.par[rendSel])rendSel=(finished()[0]||ms[0]).id;
+  const m=S.par[rendSel],st=m.stats||{};const conv=S.conv.partido===rendSel?new Set([...(S.conv.titulares||[]),...(S.conv.suplentes||[])]):null;
+  const ps=players().filter(p=>p.activo!==false||st[p.id]).sort((a,b)=>POS.indexOf(a.pos)-POS.indexOf(b.pos)||a.dorsal-b.dorsal);
+  const noStats=!Object.keys(st).length;
+  return `<h3>Rendimiento por partido</h3><label style="max-width:520px">Partido<select id="rSel">${opts(ms.map(x=>[x.id,mLabel(x)+(x.estado==='Finalizado'?` (${x.gf}-${x.gc})`:' · '+x.estado)]),rendSel)}</select></label>
+  ${m.estado!=='Finalizado'?'<p class="warn" style="margin-top:14px">Este partido no está finalizado: lo que cargues no cuenta para estadísticas ni bono hasta marcarlo como "Finalizado" con marcador.</p>':''}${m.comp==='Amistoso'?'<p class="hint">Los amistosos no suman al bono ni a las estadísticas oficiales.</p>':''}
+  <p class="hint">Marca quién jugó y anota goles, asistencias y nota (1 a 10). Elige un solo MVP. "Aus." es ausencia sin avisar.</p>
+  <div class="card scroll"><table class="pt2"><thead><tr><th>Jugador</th><th>Jugó</th><th>G</th><th>A</th><th>Nota</th><th>MVP</th><th>VI</th><th>Aus.</th></tr></thead><tbody>
+  ${ps.map(p=>{const s=st[p.id]||{};const j=noStats&&conv?conv.has(p.id):!!s.j;return `<tr data-p="${esc(p.id)}" class="${j?'':'off'}"><td><b>${esc(p.dorsal)}</b> ${esc(p.alias)} <span class="pos">${esc(p.pos)}</span></td>
+   <td><input type="checkbox" data-f="j" ${j?'checked':''} aria-label="Jugó"></td><td><input type="number" min="0" data-f="g" value="${s.g||0}" aria-label="Goles"></td><td><input type="number" min="0" data-f="a" value="${s.a||0}" aria-label="Asistencias"></td>
+   <td><input type="number" min="0" max="10" step="0.1" data-f="nota" value="${s.nota||''}" aria-label="Nota"></td><td><input type="radio" name="mvp" data-f="mvp" ${s.mvp?'checked':''} aria-label="MVP"></td>
+   <td><input type="checkbox" data-f="vi" ${s.vi?'checked':''} aria-label="Valla invicta"></td><td><input type="checkbox" data-f="aus" ${s.aus?'checked':''} aria-label="Ausencia sin avisar"></td></tr>`}).join('')}
+  </tbody></table></div><div class="bar2"><button class="btn fill" type="button" id="rSave">Guardar rendimiento</button><span class="hint" id="rSum" style="margin:0;align-self:center"></span></div>`;
+};
+const bRend=()=>{
+  $('#rSel')?.addEventListener('change',e=>{rendSel=e.target.value;rTab()});
+  const sum=()=>{let g=0;$('#ab').querySelectorAll('tr[data-p]').forEach(r=>{g+=+r.querySelector('[data-f=g]').value||0;r.classList.toggle('off',!r.querySelector('[data-f=j]').checked)});const m=S.par[rendSel];if($('#rSum'))$('#rSum').textContent=`Goles cargados: ${g}${m&&m.gf!=null?` de ${m.gf} del marcador`:''}`};
+  $('#ab').querySelector('.pt2')?.addEventListener('input',sum);sum();
+  $('#rSave')?.addEventListener('click',async()=>{const st={};
+    $('#ab').querySelectorAll('tr[data-p]').forEach(r=>{const v=f=>r.querySelector(`[data-f=${f}]`);const j=v('j').checked,aus=v('aus').checked;if(!j&&!aus)return;
+      const e={j:j?1:0};if(j){const g=+v('g').value||0,a=+v('a').value||0,n=Math.min(10,Math.max(0,+v('nota').value||0));if(g)e.g=g;if(a)e.a=a;if(n)e.nota=Math.round(n*10)/10;if(v('mvp').checked)e.mvp=1;if(v('vi').checked)e.vi=1}
+      if(aus)e.aus=1;st[r.dataset.p]=e});
+    const d={...S.par[rendSel],stats:st};delete d.id;delete d.t;
+    if(await save('partidos/'+rendSel,d)){S.par[rendSel]=d;render()}});
+};
+
+// --- Convocatoria
+const tConv=()=>{const C=S.conv||{},F=FORM[C.formacion]||FORM['4-3-3'];const up=upcoming();const all=up.length?up:matches().reverse();
+  return `<h3>Convocatoria</h3><div class="fgrid">
+  <label>Partido<select id="cP">${opts(all.map(m=>[m.id,mLabel(m)]),C.partido)}</select></label>
+  <label>Formación<select id="cF">${opts(Object.keys(FORM).map(k=>[k,k]),C.formacion||'4-3-3')}</select></label>
+  <label>Hora de conexión<input type="time" id="cH" value="${esc(C.conexion||'')}"></label></div>
+  <h3 style="margin-top:26px">Once inicial</h3><div class="slots" id="cXI">${F.r.map((r,i)=>`<label>${i+1}. ${r}<select data-i="${i}">${plOpts((C.titulares||[])[i])}</select></label>`).join('')}</div>
+  <h3 style="margin-top:26px">Suplentes</h3><div class="slots" id="cB">${players().filter(p=>p.activo!==false).sort((a,b)=>a.dorsal-b.dorsal).map(p=>`<label class="chk"><input type="checkbox" value="${esc(p.id)}" ${(C.suplentes||[]).includes(p.id)?'checked':''}> ${esc(p.dorsal)} · ${esc(p.alias)}</label>`).join('')}</div>
+  <label style="margin-top:20px">Indicaciones<textarea id="cN">${esc(C.nota||'')}</textarea></label>
+  <div class="bar2"><button class="btn fill" type="button" id="cSave">Publicar convocatoria</button><button class="btn ghost" type="button" id="cCopy">Copiar texto</button></div>`};
+const bConv=()=>{
+  $('#cF')?.addEventListener('change',e=>{const F=FORM[e.target.value];$('#cXI').querySelectorAll('label').forEach((l,i)=>l.firstChild.textContent=`${i+1}. ${F.r[i]} `)});
+  $('#cSave')?.addEventListener('click',async()=>{const xi=[...$('#cXI').querySelectorAll('select')].map(s=>s.value);const f=xi.filter(Boolean);
+    if(new Set(f).size!==f.length){toast('Hay un jugador repetido en el once.');return}
+    const sup=[...$('#cB').querySelectorAll('input:checked')].map(i=>i.value).filter(id=>!xi.includes(id));
+    const d={partido:$('#cP').value,formacion:$('#cF').value,titulares:xi,suplentes:sup,conexion:$('#cH').value,nota:$('#cN').value.trim()};
+    if(await save('config/convocatoria',d)){S.conv=d;render()}});
+  $('#cCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(convText());toast('Texto copiado (versión guardada)')}catch{toast('No se pudo copiar aquí')}});
+};
+
+// --- Plantel
+const tPlantel=()=>{
+  if(editing&&editing.t==='p'){const p=editing.id?S.jug[editing.id]||{}:{activo:true,pos:'MC'};
+    return `<h3>${editing.id?'Editar jugador':'Nuevo jugador'}</h3><form id="pf" class="fgrid">
+    <label>Alias<input name="alias" value="${esc(p.alias)}" required></label>
+    <label>Dorsal<input type="number" min="1" max="99" name="dorsal" value="${esc(p.dorsal)}" required></label>
+    <label>Posición<select name="pos">${opts(POS.map(x=>[x,x]),p.pos)}</select></label>
+    <div><label class="chk"><input type="checkbox" name="cap" ${p.cap?'checked':''}> Capitán</label><label class="chk"><input type="checkbox" name="activo" ${p.activo!==false?'checked':''}> En el plantel activo</label></div>
+    <div class="bar2 full"><button class="btn fill" type="submit">Guardar jugador</button><button class="btn ghost" type="button" id="pCancel">Cancelar</button>${editing.id?'<button class="btn danger" type="button" id="pDel">Eliminar</button>':''}</div></form>
+    <p class="hint">Si un jugador se va, mejor desmárcalo del plantel activo: así se conservan sus estadísticas en los partidos ya jugados.</p>`}
+  const ps=players().sort((a,b)=>(b.activo!==false)-(a.activo!==false)||a.dorsal-b.dorsal);
+  return `<div class="bar2" style="margin:0 0 18px"><button class="btn fill" type="button" id="pNew">+ Nuevo jugador</button></div><div class="card">${ps.map(p=>`<div class="arow" style="${p.activo===false?'opacity:.5':''}"><b style="font:800 26px var(--hd);color:var(--gold2)">${esc(p.dorsal)}</b><div><b>${esc(p.alias)}</b>${p.cap?' <span class="pos" style="background:var(--gold);color:#0d0d0d">C</span>':''}<br><small>${esc(p.pos)}${p.activo===false?' · fuera del plantel':''}</small></div><span class="hide-s"></span><button class="btn sm ghost" type="button" data-e="${esc(p.id)}">Editar</button></div>`).join('')||'<p class="empty">Sin jugadores.</p>'}</div>`;
+};
+const bPlantel=()=>{
+  $('#pNew')?.addEventListener('click',()=>{editing={t:'p',id:null};rTab()});
+  $('#ab').querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>{editing={t:'p',id:b.dataset.e};rTab()}));
+  $('#pCancel')?.addEventListener('click',()=>{editing=null;rTab()});
+  $('#pDel')?.addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{if(await del('jugadores/'+editing.id)){delete S.jug[editing.id];editing=null;render();rTab()}}));
+  $('#pf')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),id=editing.id||newId('j');
+    const dorsal=parseInt(f.get('dorsal'),10);if(players().some(p=>p.id!==id&&p.activo!==false&&+p.dorsal===dorsal)&&f.get('activo')){toast('Ese dorsal ya lo usa otro jugador activo.');return}
+    const d={alias:f.get('alias').trim(),dorsal,pos:f.get('pos'),cap:!!f.get('cap'),activo:!!f.get('activo')};
+    if(await save('jugadores/'+id,d)){S.jug[id]=d;editing=null;render();rTab()}});
+};
+
+// --- Club y bono
+const tClub=()=>{const c=S.club,r=R(),b=Object.assign({monto:0,moneda:'COP',reparto:[50,30,20]},c.bolsa||{}),n=c.redes||{},ci=[...(c.circuitos||[]),{},{},{}].slice(0,3);
+  return `<form id="kf"><h3>Portada</h3><div class="fgrid">
+  <label>Titular de campaña<input name="titular" value="${esc(c.titular)}"></label><label>Temporada<input name="temporada" value="${esc(c.temporada)}"></label>
+  <label class="full">Texto breve<textarea name="bajada">${esc(c.bajada)}</textarea></label></div>
+  <h3 style="margin-top:28px">Agenda competitiva</h3><div class="g3">${ci.map((x,i)=>`<div class="card" style="padding:14px;display:grid;gap:8px"><label>Torneo ${i+1}<input name="cn${i}" value="${esc(x.n)}"></label><label>Detalle<input name="cd${i}" value="${esc(x.d)}"></label></div>`).join('')}</div>
+  <h3 style="margin-top:28px">Comunidad</h3><div class="fgrid">
+  ${[['instagram','Instagram (https://)'],['tiktok','TikTok (https://)'],['whatsapp','Enlace de WhatsApp (https://)'],['discord','Discord (https://)']].map(([k,t])=>`<label>${t}<input type="url" name="r_${k}" value="${esc(n[k])}" placeholder="https://"></label>`).join('')}
+  <label>Correo para contacto o alianzas<input type="email" name="r_correo" value="${esc(n.correo)}"></label><label>Usuario común<input name="r_usuario" value="${esc(n.usuario)}"></label></div>
+  <h3 style="margin-top:28px">Puntos del bono</h3><div class="g3">${REGLAS.map(([k,t])=>`<label>${t}<input type="number" step="1" name="p_${k}" value="${esc(r[k])}"></label>`).join('')}</div>
+  <div class="g4" style="margin-top:12px"><label>Nota mínima<input type="number" step="0.1" min="0" max="10" name="notaMinima" value="${esc(c.notaMinima??6.5)}"></label><label>Bolsa del mes<input type="number" min="0" name="monto" value="${esc(b.monto)}"></label><label>Moneda<input name="moneda" value="${esc(b.moneda)}"></label>
+  <label>Reparto % (1º, 2º, 3º)<input name="reparto" value="${esc((b.reparto||[]).join(', '))}" placeholder="50, 30, 20"></label></div>
+  <h3 style="margin-top:28px">Tabla del torneo</h3><label style="max-width:420px">Nombre de la tabla<input name="ligaNombre" value="${esc(c.ligaNombre)}"></label>
+  <div class="card scroll" style="margin-top:12px"><table class="pt2" id="lgT"><thead><tr><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th><th>Somos</th><th></th></tr></thead><tbody>${(c.liga||[]).map(lgRow).join('')}</tbody></table>
+  <button class="btn sm ghost" type="button" id="lgAdd" style="margin-top:10px">+ Fila</button></div>
+  <label class="chk" style="margin-top:20px"><input type="checkbox" name="ejemplo" ${c.ejemplo?'checked':''}> Mostrar el aviso de "datos de ejemplo" en la web</label>
+  <div class="bar2"><button class="btn fill" type="submit">Guardar cambios</button></div></form>
+  <h3 style="margin-top:44px">Empezar con datos reales</h3><p class="hint">Borra todos los partidos y los jugadores de ejemplo (se queda JUANJO9925), vacía la convocatoria y la tabla, y quita el aviso de ejemplo.</p>
+  <button class="btn danger" type="button" id="wipe">Borrar datos de ejemplo</button>`};
+const lgRow=t=>`<tr><td><input data-k="eq" value="${esc(t.eq)}" style="min-width:180px"></td><td><input type="number" data-k="pj" value="${esc(t.pj)}"></td><td><input type="number" data-k="dg" value="${esc(t.dg)}"></td><td><input type="number" data-k="pts" value="${esc(t.pts)}"></td><td><input type="checkbox" data-k="yo" ${t.yo?'checked':''}></td><td><button class="btn sm ghost" type="button" data-rm>Quitar</button></td></tr>`;
+const bClub=()=>{
+  $('#lgAdd')?.addEventListener('click',()=>$('#lgT tbody').insertAdjacentHTML('beforeend',lgRow({eq:'',pj:0,dg:0,pts:0})));
+  $('#lgT')?.addEventListener('click',e=>{if(e.target.matches('[data-rm]'))e.target.closest('tr').remove()});
+  $('#kf')?.addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),g=k=>String(f.get(k)??'').trim();
+    for(const k of['instagram','tiktok','whatsapp','discord'])if(g('r_'+k)&&!okUrl(g('r_'+k))){toast('Los enlaces deben empezar con https://');return}
+    const liga=[...$('#lgT tbody').querySelectorAll('tr')].map(r=>{const v=k=>r.querySelector(`[data-k=${k}]`);return{eq:v('eq').value.trim(),pj:+v('pj').value||0,dg:+v('dg').value||0,pts:+v('pts').value||0,yo:v('yo').checked}}).filter(t=>t.eq).sort((a,b)=>b.pts-a.pts||b.dg-a.dg);
+    const d={...S.club,titular:g('titular'),bajada:g('bajada'),temporada:g('temporada'),
+      circuitos:[0,1,2].map(i=>({n:g('cn'+i),d:g('cd'+i)})).filter(x=>x.n),
+      redes:Object.fromEntries(['instagram','tiktok','whatsapp','discord','correo','usuario'].map(k=>[k,g('r_'+k)])),
+      reglas:Object.fromEntries(REGLAS.map(([k])=>[k,parseInt(f.get('p_'+k),10)||0])),notaMinima:Math.min(10,Math.max(0,+f.get('notaMinima')||0)),
+      bolsa:{monto:Math.max(0,+f.get('monto')||0),moneda:g('moneda'),reparto:g('reparto').split(/[,\s]+/).map(Number).filter(n=>n>0)},
+      ligaNombre:g('ligaNombre'),liga,ejemplo:!!f.get('ejemplo')};
+    if(await save('config/club',d)){S.club=d;render();toast('Guardado ✓')}});
+  $('#wipe')?.addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{const prev=clean(dump());
+    S.par={};S.jug=Object.fromEntries(Object.entries(S.jug).filter(([,p])=>p.alias==='JUANJO9925'));
+    S.conv={partido:'',formacion:S.conv.formacion||'4-3-3',titulares:[],suplentes:[],conexion:'',nota:''};S.club={...S.club,ejemplo:false,liga:[],ligaNombre:''};
+    if(await commit('Borra datos de ejemplo (panel)')){render();rTab()}else{load(prev);render()}}));
+};
+
+if(location.hash==='#admin')setTimeout(openAdm,0);
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdm()});
+
+// ---------- carga de datos ----------
+fetch('datos.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(o=>{load(o);loaded=true;render();refreshAdm()})
+  .catch(()=>{$('#src').textContent='No se pudieron cargar los datos. Recarga la página.'});
+}
+</script>
+</body>
+</html>

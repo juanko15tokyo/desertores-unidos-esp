@@ -1,0 +1,37 @@
+# Desertores Unidos ESP · Web oficial
+
+Sitio del club de fútbol virtual competitivo **Desertores Unidos ESP** (Clubes Pro, FC 27).
+*El rugido nos une.*
+
+🌐 **Web:** https://juanko15tokyo.github.io/desertores-unidos-esp/
+
+## Cómo funciona
+
+- Es una web estática servida por **GitHub Pages**. No hay backend.
+- Todos los datos (partidos, rendimiento, convocatoria, plantel, bono y redes) están en **`datos.json`**.
+- El **panel de administración** (botón *Administrar* en el pie de la web, o `/#admin`) edita esos datos y los guarda en `datos.json` con un commit, a través de la API de GitHub.
+- Después de cada guardado, GitHub Pages vuelve a publicar la web en **1 minuto aprox.**
+
+## Crear el token para el panel (una sola vez)
+
+1. GitHub → foto de perfil → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. **Repository access:** *Only select repositories* → `desertores-unidos-esp`.
+3. **Permissions → Repository permissions → Contents:** *Read and write*. No hace falta ningún otro permiso.
+4. Pon una fecha de vencimiento (por ejemplo 90 días) y copia el token (`github_pat_…`).
+5. En la web abre el panel, pega el token y toca **Conectar**. Marca *Recordar en este dispositivo* solo en tu propio celular o PC.
+
+El token se guarda únicamente en el navegador donde lo pegas y nunca se sube al repositorio. Si lo pierdes o sospechas que alguien lo vio, bórralo en GitHub y crea uno nuevo.
+
+**Para dar acceso a otro administrador:** agrégalo como colaborador del repositorio y que cree su propio token con los mismos pasos.
+
+## Archivos
+
+| Archivo | Para qué |
+|---|---|
+| `index.html` | La web completa y el panel |
+| `datos.json` | Los datos del club (los edita el panel) |
+| `img/` | Escudo, logo, fotos, camiseta e imagen para compartir |
+
+## Editar a mano
+
+También puedes editar `datos.json` directamente en GitHub (ícono del lápiz). Las horas van en **hora de Perú** y las fechas en formato `AAAA-MM-DD`.
