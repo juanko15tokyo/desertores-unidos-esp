@@ -108,12 +108,12 @@ nav .links a:hover{color:var(--gold2);background:var(--bg3)}
 <style>
 .agenda{background:var(--wine);padding:0}
 .agenda .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.agenda div{padding:22px 16px;border-left:1px solid rgba(241,237,228,.15)}
-.agenda div:first-child{border-left:0;padding-left:0}
+.agenda .wrap>div{padding:22px 16px;border-left:1px solid rgba(241,237,228,.15)}
+.agenda .wrap>div:first-child{border-left:0;padding-left:0}
 .agenda small{display:block;font:700 14px/1 var(--hd);text-transform:uppercase;color:#e8c7cc}
 .agenda b{display:block;font:800 clamp(24px,3.4vw,36px)/1.05 var(--hd);text-transform:uppercase;margin-top:6px}
 .agenda span{font-size:14px;color:#f1dfe2}
-@media(max-width:640px){.agenda .wrap{grid-template-columns:1fr}.agenda div{border-left:0;border-top:1px solid rgba(241,237,228,.15);padding:14px 0}.agenda div:first-child{border-top:0}}
+@media(max-width:640px){.agenda .wrap{grid-template-columns:1fr}.agenda .wrap>div{border-left:0;border-top:1px solid rgba(241,237,228,.15);padding:14px 0}.agenda .wrap>div:first-child{border-top:0}}
 </style>
 <div class="agenda"><div class="wrap" id="agenda"></div></div>
 
@@ -478,7 +478,7 @@ const rHero=()=>{
   tick();cdTimer=setInterval(tick,1000);
 };
 const rAgenda=()=>{const c=(S.club.circuitos||[]).filter(x=>x&&x.n);
-  $('#agenda').innerHTML=c.map((x,i)=>`<div><small>${i?'Agenda competitiva':'Agenda competitiva'}</small><b>${esc(x.n)}</b><span>${esc(x.d)}</span></div>`).join('');
+  $('#agenda').innerHTML=c.map(x=>`<div><small>${esc(x.d)}</small><b>${esc(x.n)}</b></div>`).join('');
   $('.agenda').hidden=!c.length};
 
 // ---------- partidos ----------
