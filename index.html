@@ -405,7 +405,7 @@ footer .lema{font:800 26px/1 var(--hd);text-transform:uppercase;color:var(--gold
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px}
 .hint{color:var(--mute);font-size:14px;margin:6px 0 16px}
 .warn{padding:14px;border-radius:8px;background:rgba(181,31,39,.18);border:1px solid var(--red);margin-bottom:18px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#0d0d0d;padding:12px 18px;border-radius:8px;font-weight:700;display:none;max-width:90vw}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#0d0d0d;padding:12px 18px;border-radius:8px;font-weight:700;display:none;max-width:min(560px,90vw);text-align:center}
 @media(max-width:700px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.arow{grid-template-columns:80px minmax(0,1fr) auto}.arow .hide-s{display:none}}
 </style>
 <div id="adm" hidden role="dialog" aria-label="Panel de administración">
@@ -462,7 +462,7 @@ const agg=(filter=()=>true)=>{
     if(s.j){x.pj++;x.g+=+s.g||0;x.a+=+s.a||0;x.mvp+=+s.mvp||0;x.vi+=+s.vi||0;if(+s.nota)x.ns.push(+s.nota)}if(s.aus)x.aus++}));
   const r=R();return Object.values(o).map(x=>({...x,ga:x.g+x.a,nota:x.ns.length?x.ns.reduce((a,b)=>a+b,0)/x.ns.length:0,pts:REGLAS.reduce((s,[k])=>s+(x[k]||0)*(+r[k]||0),0)}));
 };
-const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3200)};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',Math.max(3200,t.length*70))};
 
 // ---------- portada ----------
 let cdTimer;
@@ -603,7 +603,7 @@ const commit=msg=>saving=saving.then(async()=>{
       const sha=g.ok?(await g.json()).sha:undefined;
       const p=await fetch(url,{method:'PUT',headers:hdr(),body:JSON.stringify({message:msg,branch:GH.branch,sha,content:b64(JSON.stringify(dump(),null,1)+'\n')})});
       if(p.ok){toast('Publicado ✓ Se verá en la web en 1 minuto aprox.');return true}
-      if(p.status===403||p.status===404){toast('El token no tiene permiso de escritura en el repositorio.');return false}
+      if(p.status===403||p.status===404){toast('Tu token no puede guardar: en GitHub edítalo y pon Contents en "Read and write".');return false}
       if(p.status!==409&&p.status!==422){toast('GitHub respondió '+p.status+'. Intenta de nuevo.');return false}
     }catch(e){toast('Sin conexión con GitHub. Revisa tu internet.');return false}
   }
