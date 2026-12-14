@@ -7,31 +7,38 @@ Sitio del club de fútbol virtual competitivo **Desertores Unidos ESP** (Clubes 
 
 ## Cómo funciona
 
-- Es una web estática servida por **Vercel** (conectado a este repositorio). No hay backend.
-- Todos los datos (partidos, rendimiento, convocatoria, plantel, bono y redes) están en **`datos.json`**.
-- El **panel de administración** (entrada privada en **/admin**, no está enlazada en la web) edita esos datos y los guarda en `datos.json` con un commit, a través de la API de GitHub.
-- Después de cada guardado, Vercel vuelve a publicar la web sola en **menos de 1 minuto**.
+- La web está publicada en **Vercel**, conectada a este repositorio. Cada cambio de código que se sube aquí se publica solo.
+- Los datos del club (partidos, rendimiento, convocatoria, plantel, bono y redes) se guardan en **Vercel Blob** (almacén `desertores-datos`). `datos.json` de este repositorio es solo la copia inicial de respaldo.
+- El **panel de administración** está en **/admin** (no está enlazado en la web). Se entra con la contraseña del club y los cambios se ven en la web **al instante**.
 
-## Crear el token para el panel (una sola vez)
+## Contraseña del panel
 
-1. GitHub → foto de perfil → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
-2. **Repository access:** *Only select repositories* → `desertores-unidos-esp`.
-3. **Permissions → Repository permissions → Contents:** *Read and write*. No hace falta ningún otro permiso.
-4. Pon una fecha de vencimiento (por ejemplo 90 días) y copia el token (`github_pat_…`).
-5. Entra a **https://desertores-unidos-esp.vercel.app/admin**, pega el token y toca **Entrar**. Marca *Mantener la sesión* solo en tu propio celular o PC.
+La contraseña vive en Vercel, nunca en el código:
 
-El token se guarda únicamente en el navegador donde lo pegas y nunca se sube al repositorio. Si lo pierdes o sospechas que alguien lo vio, bórralo en GitHub y crea uno nuevo.
+1. Vercel → proyecto **desertores-unidos-esp** → **Settings** → **Environment Variables**.
+2. Crea la variable **`ADMIN_PASSWORD`** con tu contraseña (mínimo 8 caracteres; mejor 12 o más, con letras y números). Marca *Production*.
+3. Vuelve a publicar el último despliegue (**Deployments** → los tres puntos → **Redeploy**) para que tome la contraseña.
 
-**Para dar acceso a otro administrador:** agrégalo como colaborador del repositorio y que cree su propio token con los mismos pasos.
+Para **cambiarla**, edita la variable y vuelve a publicar: todas las sesiones abiertas se cierran solas.
+Para dar acceso a otro miembro del cuerpo técnico, compártele la contraseña por un canal privado; si deja el club, cámbiala.
+
+## Funciones (carpeta `api/`)
+
+| Ruta | Qué hace |
+|---|---|
+| `GET /api/datos` | Devuelve los datos actuales del club |
+| `POST /api/login` | Verifica la contraseña y abre una sesión (1 día, o 30 si marcas *Mantener la sesión*) |
+| `POST /api/guardar` | Guarda los datos (solo con sesión válida) |
 
 ## Archivos
 
 | Archivo | Para qué |
 |---|---|
 | `index.html` | La web completa y el panel |
-| `datos.json` | Los datos del club (los edita el panel) |
+| `datos.json` | Copia inicial de los datos (respaldo) |
+| `api/` | Funciones de Vercel: acceso y guardado |
 | `img/` | Escudo, logo, fotos, camiseta e imagen para compartir |
 
 ## Editar a mano
 
-También puedes editar `datos.json` directamente en GitHub (ícono del lápiz). Las horas van en **hora de Perú** y las fechas en formato `AAAA-MM-DD`.
+Las horas van en **hora de Perú** y las fechas en formato `AAAA-MM-DD`. Lo normal es editar todo desde el panel.
