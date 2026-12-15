@@ -701,13 +701,13 @@ const tRend=()=>{const ms=matches().reverse();if(!ms.length)return '<p class="em
   const noStats=!Object.keys(st).length;
   return `<h3>Rendimiento por partido</h3><label style="max-width:520px">Partido<select id="rSel">${opts(ms.map(x=>[x.id,mLabel(x)+(x.estado==='Finalizado'?` (${x.gf}-${x.gc})`:' · '+x.estado)]),rendSel)}</select></label>
   ${m.estado!=='Finalizado'?'<p class="warn" style="margin-top:14px">Este partido no está finalizado: lo que cargues no cuenta para estadísticas ni bono hasta marcarlo como "Finalizado" con marcador.</p>':''}${m.comp==='Amistoso'?'<p class="hint">Los amistosos no suman al bono ni a las estadísticas oficiales.</p>':''}
-  <p class="hint">Marca quién jugó y anota goles, asistencias y nota (1 a 10). Elige un solo MVP. "Aus." es ausencia sin avisar.</p>
+  <p class="hint">Marca quién jugó y anota goles, asistencias y nota (1 a 10). El MVP solo cuenta si el juego se lo da a uno de los nuestros. "Aus." es ausencia sin avisar.</p>
   <div class="card scroll"><table class="pt2"><thead><tr><th>Jugador</th><th>Jugó</th><th>G</th><th>A</th><th>Nota</th><th>MVP</th><th>VI</th><th>Aus.</th></tr></thead><tbody>
   ${ps.map(p=>{const s=st[p.id]||{};const j=noStats&&conv?conv.has(p.id):!!s.j;return `<tr data-p="${esc(p.id)}" class="${j?'':'off'}"><td><b>${esc(p.dorsal)}</b> ${esc(p.alias)} <span class="pos">${esc(p.pos)}</span></td>
    <td><input type="checkbox" data-f="j" ${j?'checked':''} aria-label="Jugó"></td><td><input type="number" min="0" data-f="g" value="${s.g||0}" aria-label="Goles"></td><td><input type="number" min="0" data-f="a" value="${s.a||0}" aria-label="Asistencias"></td>
    <td><input type="number" min="0" max="10" step="0.1" data-f="nota" value="${s.nota||''}" aria-label="Nota"></td><td><input type="radio" name="mvp" data-f="mvp" ${s.mvp?'checked':''} aria-label="MVP"></td>
    <td><input type="checkbox" data-f="vi" ${s.vi?'checked':''} aria-label="Valla invicta"></td><td><input type="checkbox" data-f="aus" ${s.aus?'checked':''} aria-label="Ausencia sin avisar"></td></tr>`}).join('')}
-  </tbody></table></div><div class="bar2"><button class="btn fill" type="button" id="rSave">Guardar rendimiento</button><span class="hint" id="rSum" style="margin:0;align-self:center"></span></div>`;
+  </tbody></table><label class="chk" style="margin-top:10px"><input type="radio" name="mvp" id="noMvp" ${Object.values(st).some(x=>x.mvp)?'':'checked'}> Sin MVP de nuestro equipo (el MVP fue del rival)</label></div><div class="bar2"><button class="btn fill" type="button" id="rSave">Guardar rendimiento</button><span class="hint" id="rSum" style="margin:0;align-self:center"></span></div>`;
 };
 const bRend=()=>{
   $('#rSel')?.addEventListener('change',e=>{rendSel=e.target.value;rTab()});
