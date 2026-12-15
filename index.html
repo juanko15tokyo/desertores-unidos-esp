@@ -540,8 +540,8 @@ $('#statHead').addEventListener('click',e=>{const b=e.target.closest('button');i
 
 // ---------- bonos ----------
 let mesSel='';
-const rBono=()=>{const r=R(),B=Object.assign({monto:0,moneda:'COP',reparto:[50,30,20]},S.club.bolsa||{}),min=+S.club.notaMinima||0;
-  const money=v=>Number(v).toLocaleString('es-CO')+' '+(B.moneda||'');
+const rBono=()=>{const r=R(),B=Object.assign({monto:0,moneda:'PEN',reparto:[50,30,20]},S.club.bolsa||{}),min=+S.club.notaMinima||0;
+  const money=v=>{const c=String(B.moneda||'PEN').trim().toUpperCase();try{return new Intl.NumberFormat(c==='PEN'?'es-PE':'es',{style:'currency',currency:c,minimumFractionDigits:Number(v)%1?2:0,maximumFractionDigits:2}).format(Number(v)||0)}catch{return Number(v||0).toLocaleString('es-PE')+' '+c}};
   $('#rules').innerHTML=REGLAS.map(([k,t])=>`<li><span>${t}</span><b class="${r[k]<0?'neg':''}">${r[k]>0?'+':''}${esc(r[k])}</b></li>`).join('')+`<li><span>Nota media mínima para optar</span><b>${min.toFixed(1)}</b></li>`;
   $('#pool').innerHTML=`<small>Bolsa del mes</small><b>${esc(money(B.monto||0))}</b><small>Reparto: ${(B.reparto||[]).map((p,i)=>`${i+1}º ${esc(p)}%`).join(' · ')}</small>`;
   const months=[...new Set(finished().filter(oficial).map(m=>String(m.fecha).slice(0,7)))].sort().reverse();
@@ -797,7 +797,7 @@ const bPlantel=()=>{
 };
 
 // --- Club y bono
-const tClub=()=>{const c=S.club,r=R(),b=Object.assign({monto:0,moneda:'COP',reparto:[50,30,20]},c.bolsa||{}),n=c.redes||{},ci=[...(c.circuitos||[]),{},{},{}].slice(0,3);
+const tClub=()=>{const c=S.club,r=R(),b=Object.assign({monto:0,moneda:'PEN',reparto:[50,30,20]},c.bolsa||{}),n=c.redes||{},ci=[...(c.circuitos||[]),{},{},{}].slice(0,3);
   return `<form id="kf"><h3>Portada</h3><div class="fgrid">
   <label>Titular de campaña<input name="titular" value="${esc(c.titular)}"></label><label>Temporada<input name="temporada" value="${esc(c.temporada)}"></label>
   <label class="full">Texto breve<textarea name="bajada">${esc(c.bajada)}</textarea></label></div>
@@ -806,7 +806,7 @@ const tClub=()=>{const c=S.club,r=R(),b=Object.assign({monto:0,moneda:'COP',repa
   ${[['instagram','Instagram (https://)'],['tiktok','TikTok (https://)'],['whatsapp','Enlace de WhatsApp (https://)'],['discord','Discord (https://)']].map(([k,t])=>`<label>${t}<input type="url" name="r_${k}" value="${esc(n[k])}" placeholder="https://"></label>`).join('')}
   <label>Correo para contacto o alianzas<input type="email" name="r_correo" value="${esc(n.correo)}"></label><label>Usuario común<input name="r_usuario" value="${esc(n.usuario)}"></label></div>
   <h3 style="margin-top:28px">Puntos del bono</h3><div class="g3">${REGLAS.map(([k,t])=>`<label>${t}<input type="number" step="1" name="p_${k}" value="${esc(r[k])}"></label>`).join('')}</div>
-  <div class="g4" style="margin-top:12px"><label>Nota mínima<input type="number" step="0.1" min="0" max="10" name="notaMinima" value="${esc(c.notaMinima??6.5)}"></label><label>Bolsa del mes<input type="number" min="0" name="monto" value="${esc(b.monto)}"></label><label>Moneda<input name="moneda" value="${esc(b.moneda)}"></label>
+  <div class="g4" style="margin-top:12px"><label>Nota mínima<input type="number" step="0.1" min="0" max="10" name="notaMinima" value="${esc(c.notaMinima??6.5)}"></label><label>Bolsa del mes<input type="number" min="0" name="monto" value="${esc(b.monto)}"></label><label>Moneda (código)<input name="moneda" value="${esc(b.moneda)}" placeholder="PEN"></label>
   <label>Reparto % (1º, 2º, 3º)<input name="reparto" value="${esc((b.reparto||[]).join(', '))}" placeholder="50, 30, 20"></label></div>
   <h3 style="margin-top:28px">Tabla del torneo</h3><label style="max-width:420px">Nombre de la tabla<input name="ligaNombre" value="${esc(c.ligaNombre)}"></label>
   <div class="card scroll" style="margin-top:12px"><table class="pt2" id="lgT"><thead><tr><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th><th>Somos</th><th></th></tr></thead><tbody>${(c.liga||[]).map(lgRow).join('')}</tbody></table>
