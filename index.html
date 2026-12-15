@@ -505,9 +505,9 @@ const convText=()=>{const C=S.conv,m=S.par[C.partido],J=S.jug;const p=id=>J[id]?
 const rConv=()=>{
   const C=S.conv||{},F=FORM[C.formacion]||FORM['4-3-3'],m=S.par[C.partido],J=S.jug;
   $('#fmt').textContent=C.formacion||'4-3-3';
-  $('#xi').innerHTML=(C.titulares||[]).map((id,i)=>{const p=J[id];const[x,y]=F.c[i]||[50,50];if(!p)return '';
+  $('#xi').innerHTML=(C.titulares||[]).map((id,i)=>{const p=J[id];const[x,y]=F.c[i]||[50,50];if(!p||p.activo===false)return '';
     return `<div class="pl" style="left:${x}%;top:${y}%"><div class="sh">${esc(p.dorsal)}</div><div class="nm">${esc(p.alias)}</div><div class="ps">${esc(F.r[i])}</div></div>`}).join('');
-  $('#bench').innerHTML=(C.suplentes||[]).filter(id=>J[id]).map(id=>{const p=J[id];return `<li><span class="num">${esc(p.dorsal)}</span><span>${esc(p.alias)}</span><span class="pos">${esc(p.pos)}</span></li>`}).join('')||'<li class="empty">Sin suplentes.</li>';
+  $('#bench').innerHTML=(C.suplentes||[]).filter(id=>J[id]&&J[id].activo!==false).map(id=>{const p=J[id];return `<li><span class="num">${esc(p.dorsal)}</span><span>${esc(p.alias)}</span><span class="pos">${esc(p.pos)}</span></li>`}).join('')||'<li class="empty">Sin suplentes.</li>';
   $('#convLead').textContent=m?`Once inicial y suplentes contra ${m.rival} (${m.comp} · ${m.fase}).`:'La convocatoria se publica antes de cada fecha.';
   $('#convInfo').innerHTML=m?`<div><small>Rival</small><b>${esc(m.rival)}</b></div><div><small>Fecha</small><b>${dTxt(m)}</b></div><div><small>Conexión</small><b>${esc(C.conexion||'—')}</b></div><div><small>Inicio (Perú)</small><b>${esc(m.hora)}</b></div>`:'';
   $('#convNote').textContent=C.nota||'';$('#convNote').hidden=!C.nota;
@@ -622,9 +622,25 @@ const loginView=()=>`<div style="max-width:460px;margin:40px auto;text-align:cen
   <label class="chk"><input type="checkbox" id="tkK"> Mantener la sesión en este dispositivo</label><button class="btn fill" type="submit" id="tkGo">Entrar</button>
   <p class="hint" id="tkMsg" style="margin:0" role="alert"></p></form>
   <a class="btn ghost sm" href="./" style="margin-top:18px">Volver a la web</a></div>`;
+// ---- Actualizaciones preparadas (archivo actualizacion.json del repositorio) ----
+let UPD=null;
+fetch('actualizacion.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(u=>{UPD=u;if(!$('#adm').hidden)rUpd()}).catch(()=>{});
+const rUpd=()=>{const el=$('#upd');if(!el)return;const u=UPD;
+  if(!u||!u.id||!loaded||(S.club.aplicadas||[]).includes(u.id)){el.innerHTML='';return}
+  el.innerHTML=`<div class="card" style="border-color:var(--gold);margin-bottom:22px"><h3 style="font-size:24px;margin-bottom:8px">${esc(u.titulo)}</h3>
+   <ul style="margin:0 0 14px;padding-left:20px;color:var(--mute)">${(u.detalle||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+   <div class="bar2" style="margin:0"><button class="btn fill" type="button" id="updGo">Aplicar actualización</button><button class="btn ghost" type="button" id="updNo">Descartar</button></div></div>`;
+  $('#updNo').addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{const prev=clean(dump());S.club={...S.club,aplicadas:[...(S.club.aplicadas||[]),u.id]};if(!await commit('Descarta actualización '+u.id)){load(prev)}render();rTab()}));
+  $('#updGo').addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{const prev=clean(dump());
+    if(u.plantel){const{list,err}=parsePlantel(u.plantel);if(err.length){toast('La actualización tiene errores en el plantel.');return}applyPlantel(list)}
+    if(u.partidos)S.par=clean(u.partidos);
+    if(u.conv)S.conv=clean(u.conv);
+    S.club={...S.club,...(u.club||{}),aplicadas:[...(S.club.aplicadas||[]),u.id]};
+    if(await commit('Aplica actualización '+u.id)){editing=null;render();rTab();toast('Actualización aplicada ✓')}else{load(prev);render();rTab()}}))};
 const rTab=()=>{const B=$('#ab'),on=!!getTk();$('#tabs').hidden=!on;
   if(!on){B.innerHTML=loginView();bLogin();return}
-  B.innerHTML=banner()+({partidos:tPartidos,rend:tRend,conv:tConv,plantel:tPlantel,club:tClub}[tab])();
+  B.innerHTML=banner()+'<div id="upd"></div>'+({partidos:tPartidos,rend:tRend,conv:tConv,plantel:tPlantel,club:tClub}[tab])();
+  rUpd();
   ({partidos:bPartidos,rend:bRend,conv:bConv,plantel:bPlantel,club:bClub}[tab])();
   $('#tkOut')?.addEventListener('click',()=>{setTk('');$('#admBtn').hidden=true;closeAdm();toast('Sesión cerrada en este dispositivo.')})};
 const canWrite=async t=>{const r=await fetch('/api/login',{headers:{Authorization:'Bearer '+t},cache:'no-store'});return r.ok};
@@ -735,6 +751,9 @@ const tImport=()=>`<h3>Importar plantel</h3><p class="hint">Un jugador por líne
   <textarea id="impT" style="min-height:300px;font-family:ui-monospace,monospace" placeholder="Cargando plantilla…"></textarea>
   <div class="card" id="impP" style="margin-top:14px"></div>
   <div class="bar2"><button class="btn fill" type="button" id="impGo" disabled>Confirmar e importar</button><button class="btn ghost" type="button" id="impX">Cancelar</button></div>`;
+const applyPlantel=list=>{const ex=Object.fromEntries(players().map(p=>[normA(p.alias),p.id]));const used=new Set();const J={};
+  list.forEach(p=>{let id=ex[normA(p.alias)];if(!id||used.has(id))id=newId('j');used.add(id);J[id]={alias:p.alias,dorsal:p.dorsal,pos:p.pos,cap:p.cap,activo:true}});
+  Object.entries(S.jug).forEach(([id,p])=>{if(!used.has(id))J[id]={...p,activo:false,cap:false}});S.jug=J};
 const bImport=()=>{const T=$('#impT');
   const prev=()=>{const{list,err,dup}=parsePlantel(T.value);const ex=Object.fromEntries(players().map(p=>[normA(p.alias),p]));
     const keep=list.filter(p=>ex[normA(p.alias)]).length,off=players().filter(p=>p.activo!==false&&!list.some(q=>normA(q.alias)===normA(p.alias))).length;
@@ -746,10 +765,7 @@ const bImport=()=>{const T=$('#impT');
   fetch('plantel.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!T.value)T.value=t;prev()}).catch(prev);
   $('#impX').addEventListener('click',()=>{editing=null;rTab()});
   $('#impGo').addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{const{list}=parsePlantel(T.value);const prevS=clean(dump());
-    const ex=Object.fromEntries(players().map(p=>[normA(p.alias),p.id]));const used=new Set();const J={};
-    list.forEach(p=>{let id=ex[normA(p.alias)];if(!id||used.has(id))id=newId('j');used.add(id);J[id]={alias:p.alias,dorsal:p.dorsal,pos:p.pos,cap:p.cap,activo:true}});
-    Object.entries(S.jug).forEach(([id,p])=>{if(!used.has(id))J[id]={...p,activo:false,cap:false}});
-    S.jug=J;
+    applyPlantel(list);
     if(await commit('Importa plantel')){editing=null;render();rTab();toast('Plantel importado ✓ Revisa la convocatoria.')}else{load(prevS);render()}}))};
 const tPlantel=()=>{
   if(editing&&editing.t==='imp')return tImport();

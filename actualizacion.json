@@ -1,0 +1,69 @@
+{
+ "id": "esege-t7-j1j2",
+ "titulo": "Actualización preparada: ESEGE Temporada 7 (Jornadas 1 y 2)",
+ "detalle": [
+  "Carga el plantel oficial de 22 jugadores (capitán en cancha: juanjo9925). Los jugadores que no estén en la planilla quedan fuera del plantel activo, no se borran.",
+  "Reemplaza todos los partidos de ejemplo por los reales: J1 Desertores 0-1 Talcahuano FC y J2 Desertores 1-0 Real OG Esports (lunes 14 de diciembre).",
+  "Vacía la tabla de ejemplo y quita el aviso de \"datos de ejemplo\" de la web.",
+  "Deja la convocatoria lista para armar el once del próximo partido."
+ ],
+ "plantel": "III-_T1TO_-II-Ww; POR; 1\nNeymsr_Yt50; POR; 99\nNew_cristorojo; POR; 16\nLeox2008x; POR; 69\nChris21050; DFC; 12\nYisuskill21; DFC; 2\nHanthony; DFC; 6\nBlaxXor_RM4; DFC; 4\njuanjoc_1122; LD; 17\nandre25pro; LI; 25\nMRZYT09; LD; 27\nELGarreroGBX; MCD; 8\nAmamut2; MC; 15\njuanjo9925; MC; 10; C\nBryan_Kun28; MC; 19\nKV_Rei89; EI; 89\nBrandonkrr14; EI; 11\nGrofferHM; DC; 20\nCAM0TEz; DC; 18\nwabiaggig; DC; 21\nAdrianoCacao7; DC; 7\nBigJuanfra; DC; 9\n",
+ "partidos": {
+  "esege7-j1": {
+   "comp": "ESEGE",
+   "temporada": "Temporada 7",
+   "fase": "Jornada 1",
+   "rival": "Talcahuano FC",
+   "fecha": "2026-12-14",
+   "hora": "21:00",
+   "local": true,
+   "estado": "Finalizado",
+   "gf": 0,
+   "gc": 1,
+   "url": "",
+   "stats": {}
+  },
+  "esege7-j2": {
+   "comp": "ESEGE",
+   "temporada": "Temporada 7",
+   "fase": "Jornada 2",
+   "rival": "Real OG Esports",
+   "fecha": "2026-12-14",
+   "hora": "21:30",
+   "local": true,
+   "estado": "Finalizado",
+   "gf": 1,
+   "gc": 0,
+   "url": "",
+   "stats": {}
+  }
+ },
+ "conv": {
+  "partido": "",
+  "formacion": "4-3-3",
+  "titulares": [],
+  "suplentes": [],
+  "conexion": "",
+  "nota": ""
+ },
+ "club": {
+  "ejemplo": false,
+  "temporada": "ESEGE · Temporada 7",
+  "ligaNombre": "ESEGE League · Temporada 7",
+  "liga": [],
+  "circuitos": [
+   {
+    "n": "ESEGE League",
+    "d": "Temporada 7 en juego"
+   },
+   {
+    "n": "AMC · VPA",
+    "d": "Circuitos previstos"
+   },
+   {
+    "n": "LPC",
+    "d": "Nueva temporada"
+   }
+  ]
+ }
+}
