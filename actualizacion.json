@@ -1,161 +1,39 @@
 {
- "id": "esege-t7-tabla-j2",
- "titulo": "Actualización preparada: tabla de ESEGE League tras la Jornada 2",
+ "id": "esege-t7-j3j4-calendario",
+ "titulo": "Actualización preparada: Jornadas 3 y 4 de hoy",
  "detalle": [
-  "Carga la tabla de los 12 equipos tal como está en la web oficial del torneo después de la Jornada 2.",
-  "Desertores Unidos eSports queda 7º con 3 puntos (1 G, 1 P, GF 1, GC 1), resaltado en dorado.",
-  "Marca la zona de clasificación (los 8 primeros) y la zona baja (los 2 últimos), como en la tabla oficial.",
-  "No cambia nada más."
+  "Agrega J3: Desertores vs Raccon Reapers, hoy martes 15 de diciembre a las 21:00 (hora Perú).",
+  "Agrega J4: Desertores vs Lyon eSports, hoy a las 21:30 (hora Perú, misma separación que ayer: cámbiala si es otra).",
+  "La cuenta regresiva de la portada pasa a mostrar la J3. No toca los partidos ni las estadísticas ya cargados."
  ],
- "club": {
-  "ligaNombre": "ESEGE League · Temporada 7",
-  "ligaClasifican": 8,
-  "ligaBaja": 2,
-  "liga": [
-   {
-    "eq": "Everton eSports",
-    "pj": 2,
-    "g": 2,
-    "e": 0,
-    "p": 0,
-    "gf": 8,
-    "gc": 1,
-    "dg": 7,
-    "pts": 6,
-    "yo": false
-   },
-   {
-    "eq": "Vikings Chile eSports",
-    "pj": 2,
-    "g": 2,
-    "e": 0,
-    "p": 0,
-    "gf": 6,
-    "gc": 0,
-    "dg": 6,
-    "pts": 6,
-    "yo": false
-   },
-   {
-    "eq": "Lyon eSports",
-    "pj": 2,
-    "g": 2,
-    "e": 0,
-    "p": 0,
-    "gf": 5,
-    "gc": 2,
-    "dg": 3,
-    "pts": 6,
-    "yo": false
-   },
-   {
-    "eq": "Talcahuano FC",
-    "pj": 2,
-    "g": 1,
-    "e": 1,
-    "p": 0,
-    "gf": 1,
-    "gc": 0,
-    "dg": 1,
-    "pts": 4,
-    "yo": false
-   },
-   {
-    "eq": "Los Papayeros Rising",
-    "pj": 2,
-    "g": 1,
-    "e": 0,
-    "p": 1,
-    "gf": 5,
-    "gc": 3,
-    "dg": 2,
-    "pts": 3,
-    "yo": false
-   },
-   {
-    "eq": "Real OG eSports",
-    "pj": 2,
-    "g": 1,
-    "e": 0,
-    "p": 1,
-    "gf": 2,
-    "gc": 2,
-    "dg": 0,
-    "pts": 3,
-    "yo": false
-   },
-   {
-    "eq": "Desertores Unidos eSports",
-    "pj": 2,
-    "g": 1,
-    "e": 0,
-    "p": 1,
-    "gf": 1,
-    "gc": 1,
-    "dg": 0,
-    "pts": 3,
-    "yo": true
-   },
-   {
-    "eq": "RYU eSports",
-    "pj": 2,
-    "g": 0,
-    "e": 1,
-    "p": 1,
-    "gf": 3,
-    "gc": 4,
-    "dg": -1,
-    "pts": 1,
-    "yo": false
-   },
-   {
-    "eq": "Raccon Reapers",
-    "pj": 2,
-    "g": 0,
-    "e": 1,
-    "p": 1,
-    "gf": 3,
-    "gc": 6,
-    "dg": -3,
-    "pts": 1,
-    "yo": false
-   },
-   {
-    "eq": "Audax eSports",
-    "pj": 2,
-    "g": 0,
-    "e": 1,
-    "p": 1,
-    "gf": 0,
-    "gc": 4,
-    "dg": -4,
-    "pts": 1,
-    "yo": false
-   },
-   {
-    "eq": "Real Dynasty",
-    "pj": 2,
-    "g": 0,
-    "e": 0,
-    "p": 2,
-    "gf": 2,
-    "gc": 7,
-    "dg": -5,
-    "pts": 0,
-    "yo": false
-   },
-   {
-    "eq": "TL Albo FC",
-    "pj": 2,
-    "g": 0,
-    "e": 0,
-    "p": 2,
-    "gf": 0,
-    "gc": 6,
-    "dg": -6,
-    "pts": 0,
-    "yo": false
-   }
-  ]
+ "partidos": {
+  "esege7-j3": {
+   "comp": "ESEGE",
+   "temporada": "Temporada 7",
+   "fase": "Jornada 3",
+   "rival": "Raccon Reapers",
+   "fecha": "2026-12-15",
+   "hora": "21:00",
+   "local": true,
+   "estado": "Programado",
+   "gf": null,
+   "gc": null,
+   "url": "",
+   "stats": {}
+  },
+  "esege7-j4": {
+   "comp": "ESEGE",
+   "temporada": "Temporada 7",
+   "fase": "Jornada 4",
+   "rival": "Lyon eSports",
+   "fecha": "2026-12-15",
+   "hora": "21:30",
+   "local": true,
+   "estado": "Programado",
+   "gf": null,
+   "gc": null,
+   "url": "",
+   "stats": {}
+  }
  }
 }
