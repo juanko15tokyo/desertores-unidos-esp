@@ -634,6 +634,9 @@ const rUpd=()=>{const el=$('#upd');if(!el)return;const u=UPD;
   $('#updGo').addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{const prev=clean(dump());
     if(u.plantel){const{list,err}=parsePlantel(u.plantel);if(err.length){toast('La actualización tiene errores en el plantel.');return}applyPlantel(list)}
     if(u.partidos)S.par=clean(u.partidos);
+    if(u.statsPorAlias){const idOf=Object.fromEntries(players().filter(p=>p.activo!==false).map(p=>[normA(p.alias),p.id]));const miss=[];
+      Object.entries(u.statsPorAlias).forEach(([mid,st])=>{if(!S.par[mid])return;const o={};Object.entries(st).forEach(([al,v])=>{const id=idOf[normA(al)];if(id)o[id]=v;else miss.push(al)});S.par[mid]={...S.par[mid],stats:o}});
+      if(miss.length){load(prev);toast('No encontré en el plantel a: '+[...new Set(miss)].join(', '));return}}
     if(u.conv)S.conv=clean(u.conv);
     S.club={...S.club,...(u.club||{}),aplicadas:[...(S.club.aplicadas||[]),u.id]};
     if(await commit('Aplica actualización '+u.id)){editing=null;render();rTab();toast('Actualización aplicada ✓')}else{load(prev);render();rTab()}}))};

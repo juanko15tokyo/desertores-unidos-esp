@@ -1,13 +1,14 @@
 {
- "id": "esege-t7-j1j2",
- "titulo": "Actualización preparada: ESEGE Temporada 7 (Jornadas 1 y 2)",
+ "id": "esege-t7-j1j2-v2",
+ "titulo": "Actualización preparada: ESEGE Temporada 7 · Jornadas 1 y 2 con alineaciones",
  "detalle": [
-  "Carga el plantel oficial de 22 jugadores (capitán en cancha: juanjo9925). Los jugadores que no estén en la planilla quedan fuera del plantel activo, no se borran.",
-  "Reemplaza todos los partidos de ejemplo por los reales: J1 Desertores 0-1 Talcahuano FC y J2 Desertores 1-0 Real OG Esports (lunes 14 de diciembre).",
-  "Vacía la tabla de ejemplo y quita el aviso de \"datos de ejemplo\" de la web.",
-  "Deja la convocatoria lista para armar el once del próximo partido."
+  "Plantel: entra Onestudio (MC, dorsal 18 provisional: cámbialo si usa otro) y sale CAM0TEz, que queda fuera del plantel activo sin borrarse.",
+  "Reemplaza todos los partidos de ejemplo por los reales del lunes 14 de diciembre: J1 Desertores 0-1 Talcahuano FC y J2 Desertores 1-0 Real OG Esports.",
+  "Marca quién jugó cada partido. J1: el 11 con GrofferHM en lugar de AdrianoCacao7, que llegó tarde (sin castigo). J2: el 11 completo.",
+  "J2 se ganó sin recibir goles: suma valla invicta para Leox2008x, andre25pro, Chris21050, Yisuskill21 y juanjoc_1122.",
+  "Vacía la tabla de ejemplo, quita el aviso de datos de ejemplo y deja la convocatoria libre para el próximo partido."
  ],
- "plantel": "III-_T1TO_-II-Ww; POR; 1\nNeymsr_Yt50; POR; 99\nNew_cristorojo; POR; 16\nLeox2008x; POR; 69\nChris21050; DFC; 12\nYisuskill21; DFC; 2\nHanthony; DFC; 6\nBlaxXor_RM4; DFC; 4\njuanjoc_1122; LD; 17\nandre25pro; LI; 25\nMRZYT09; LD; 27\nELGarreroGBX; MCD; 8\nAmamut2; MC; 15\njuanjo9925; MC; 10; C\nBryan_Kun28; MC; 19\nKV_Rei89; EI; 89\nBrandonkrr14; EI; 11\nGrofferHM; DC; 20\nCAM0TEz; DC; 18\nwabiaggig; DC; 21\nAdrianoCacao7; DC; 7\nBigJuanfra; DC; 9\n",
+ "plantel": "III-_T1TO_-II-Ww; POR; 1\nNeymsr_Yt50; POR; 99\nNew_cristorojo; POR; 16\nLeox2008x; POR; 69\nChris21050; DFC; 12\nYisuskill21; DFC; 2\nHanthony; DFC; 6\nBlaxXor_RM4; DFC; 4\njuanjoc_1122; LD; 17\nandre25pro; LI; 25\nMRZYT09; LD; 27\nELGarreroGBX; MCD; 8\nAmamut2; MC; 15\njuanjo9925; MC; 10; C\nBryan_Kun28; MC; 19\nKV_Rei89; EI; 89\nBrandonkrr14; EI; 11\nGrofferHM; DC; 20\nOnestudio; MC; 18\nwabiaggig; DC; 21\nAdrianoCacao7; DC; 7\nBigJuanfra; DC; 9\n",
  "partidos": {
   "esege7-j1": {
    "comp": "ESEGE",
@@ -36,6 +37,83 @@
    "gc": 0,
    "url": "",
    "stats": {}
+  }
+ },
+ "statsPorAlias": {
+  "esege7-j1": {
+   "Leox2008x": {
+    "j": 1
+   },
+   "andre25pro": {
+    "j": 1
+   },
+   "BlaxXor_RM4": {
+    "j": 1
+   },
+   "Yisuskill21": {
+    "j": 1
+   },
+   "juanjoc_1122": {
+    "j": 1
+   },
+   "ELGarreroGBX": {
+    "j": 1
+   },
+   "juanjo9925": {
+    "j": 1
+   },
+   "Onestudio": {
+    "j": 1
+   },
+   "KV_Rei89": {
+    "j": 1
+   },
+   "GrofferHM": {
+    "j": 1
+   },
+   "Brandonkrr14": {
+    "j": 1
+   }
+  },
+  "esege7-j2": {
+   "Leox2008x": {
+    "j": 1,
+    "vi": 1
+   },
+   "andre25pro": {
+    "j": 1,
+    "vi": 1
+   },
+   "Chris21050": {
+    "j": 1,
+    "vi": 1
+   },
+   "Yisuskill21": {
+    "j": 1,
+    "vi": 1
+   },
+   "juanjoc_1122": {
+    "j": 1,
+    "vi": 1
+   },
+   "ELGarreroGBX": {
+    "j": 1
+   },
+   "Onestudio": {
+    "j": 1
+   },
+   "juanjo9925": {
+    "j": 1
+   },
+   "Brandonkrr14": {
+    "j": 1
+   },
+   "GrofferHM": {
+    "j": 1
+   },
+   "AdrianoCacao7": {
+    "j": 1
+   }
   }
  },
  "conv": {
