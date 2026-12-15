@@ -723,7 +723,36 @@ const bConv=()=>{
 };
 
 // --- Plantel
+const normA=a=>String(a||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const parsePlantel=txt=>{const out=[],err=[];
+  txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach((l,i)=>{const c=l.split(/\s*[;\t,]\s*/).filter(x=>x!=='');
+    const alias=c[0],pos=String(c[1]||'').toUpperCase().replace(/^PO$/,'POR'),dorsal=parseInt(c[2],10);
+    if(!alias||!POS.includes(pos)||!(dorsal>=1&&dorsal<=99)){err.push(i+1);return}
+    out.push({alias,pos,dorsal,cap:/^c(ap(it[aá]n)?)?$/i.test(String(c[3]||''))})});
+  const seen={};out.forEach(p=>{seen[p.dorsal]=(seen[p.dorsal]||0)+1});
+  return{list:out,err,dup:Object.keys(seen).filter(k=>seen[k]>1)}};
+const tImport=()=>`<h3>Importar plantel</h3><p class="hint">Un jugador por línea: <b>alias; posición; dorsal</b> (agrega <b>; C</b> al capitán). Puedes copiar las columnas desde la planilla del torneo. Los jugadores que ya estaban con el mismo alias conservan sus estadísticas; los que no estén en la lista quedan <b>fuera del plantel activo</b> (no se borran).</p>
+  <textarea id="impT" style="min-height:300px;font-family:ui-monospace,monospace" placeholder="Cargando plantilla…"></textarea>
+  <div class="card" id="impP" style="margin-top:14px"></div>
+  <div class="bar2"><button class="btn fill" type="button" id="impGo" disabled>Confirmar e importar</button><button class="btn ghost" type="button" id="impX">Cancelar</button></div>`;
+const bImport=()=>{const T=$('#impT');
+  const prev=()=>{const{list,err,dup}=parsePlantel(T.value);const ex=Object.fromEntries(players().map(p=>[normA(p.alias),p]));
+    const keep=list.filter(p=>ex[normA(p.alias)]).length,off=players().filter(p=>p.activo!==false&&!list.some(q=>normA(q.alias)===normA(p.alias))).length;
+    $('#impP').innerHTML=`<b>${list.length} jugadores</b> listos · ${keep} ya existían (conservan estadísticas) · ${list.length-keep} nuevos · ${off} quedarán fuera del plantel activo`+
+      (err.length?`<p class="warn" style="margin:10px 0 0">Revisa las líneas ${err.join(', ')}: falta alias, posición válida (${POS.join(', ')}) o dorsal.</p>`:'')+
+      (dup.length?`<p class="warn" style="margin:10px 0 0">Dorsal repetido: ${dup.join(', ')}.</p>`:'');
+    $('#impGo').disabled=!list.length||err.length>0||dup.length>0};
+  T.addEventListener('input',prev);
+  fetch('plantel.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{if(!T.value)T.value=t;prev()}).catch(prev);
+  $('#impX').addEventListener('click',()=>{editing=null;rTab()});
+  $('#impGo').addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{const{list}=parsePlantel(T.value);const prevS=clean(dump());
+    const ex=Object.fromEntries(players().map(p=>[normA(p.alias),p.id]));const used=new Set();const J={};
+    list.forEach(p=>{let id=ex[normA(p.alias)];if(!id||used.has(id))id=newId('j');used.add(id);J[id]={alias:p.alias,dorsal:p.dorsal,pos:p.pos,cap:p.cap,activo:true}});
+    Object.entries(S.jug).forEach(([id,p])=>{if(!used.has(id))J[id]={...p,activo:false,cap:false}});
+    S.jug=J;
+    if(await commit('Importa plantel')){editing=null;render();rTab();toast('Plantel importado ✓ Revisa la convocatoria.')}else{load(prevS);render()}}))};
 const tPlantel=()=>{
+  if(editing&&editing.t==='imp')return tImport();
   if(editing&&editing.t==='p'){const p=editing.id?S.jug[editing.id]||{}:{activo:true,pos:'MC'};
     return `<h3>${editing.id?'Editar jugador':'Nuevo jugador'}</h3><form id="pf" class="fgrid">
     <label>Alias<input name="alias" value="${esc(p.alias)}" required></label>
@@ -733,9 +762,11 @@ const tPlantel=()=>{
     <div class="bar2 full"><button class="btn fill" type="submit">Guardar jugador</button><button class="btn ghost" type="button" id="pCancel">Cancelar</button>${editing.id?'<button class="btn danger" type="button" id="pDel">Eliminar</button>':''}</div></form>
     <p class="hint">Si un jugador se va, mejor desmárcalo del plantel activo: así se conservan sus estadísticas en los partidos ya jugados.</p>`}
   const ps=players().sort((a,b)=>(b.activo!==false)-(a.activo!==false)||a.dorsal-b.dorsal);
-  return `<div class="bar2" style="margin:0 0 18px"><button class="btn fill" type="button" id="pNew">+ Nuevo jugador</button></div><div class="card">${ps.map(p=>`<div class="arow" style="${p.activo===false?'opacity:.5':''}"><b style="font:800 26px var(--hd);color:var(--gold2)">${esc(p.dorsal)}</b><div><b>${esc(p.alias)}</b>${p.cap?' <span class="pos" style="background:var(--gold);color:#0d0d0d">C</span>':''}<br><small>${esc(p.pos)}${p.activo===false?' · fuera del plantel':''}</small></div><span class="hide-s"></span><button class="btn sm ghost" type="button" data-e="${esc(p.id)}">Editar</button></div>`).join('')||'<p class="empty">Sin jugadores.</p>'}</div>`;
+  return `<div class="bar2" style="margin:0 0 18px"><button class="btn fill" type="button" id="pNew">+ Nuevo jugador</button><button class="btn" type="button" id="pImp">Importar plantel</button></div><div class="card">${ps.map(p=>`<div class="arow" style="${p.activo===false?'opacity:.5':''}"><b style="font:800 26px var(--hd);color:var(--gold2)">${esc(p.dorsal)}</b><div><b>${esc(p.alias)}</b>${p.cap?' <span class="pos" style="background:var(--gold);color:#0d0d0d">C</span>':''}<br><small>${esc(p.pos)}${p.activo===false?' · fuera del plantel':''}</small></div><span class="hide-s"></span><button class="btn sm ghost" type="button" data-e="${esc(p.id)}">Editar</button></div>`).join('')||'<p class="empty">Sin jugadores.</p>'}</div>`;
 };
 const bPlantel=()=>{
+  if(editing&&editing.t==='imp'){bImport();return}
+  $('#pImp')?.addEventListener('click',()=>{editing={t:'imp'};rTab()});
   $('#pNew')?.addEventListener('click',()=>{editing={t:'p',id:null};rTab()});
   $('#ab').querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>{editing={t:'p',id:b.dataset.e};rTab()}));
   $('#pCancel')?.addEventListener('click',()=>{editing=null;rTab()});
