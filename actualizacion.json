@@ -1,113 +1,161 @@
 {
- "id": "esege-t7-j1j2-stats",
- "titulo": "Actualización preparada: estadísticas de las Jornadas 1 y 2",
+ "id": "esege-t7-tabla-j2",
+ "titulo": "Actualización preparada: tabla de ESEGE League tras la Jornada 2",
  "detalle": [
-  "Carga la nota (VR) de cada titular de los dos partidos, tomada de las capturas del juego.",
-  "J2 (1-0 a Real OG Esports): gol de Onestudio (PATO en el juego) con asistencia de AdrianoCacao7.",
-  "MVP de cada partido: el de mejor nota, que fue Yisuskill21 en ambos (8.6 y 7.9). Puedes cambiarlo en Rendimiento.",
-  "Se mantienen las vallas invictas de la J2. No cambia nada más: ni el plantel, ni los partidos, ni la configuración."
+  "Carga la tabla de los 12 equipos tal como está en la web oficial del torneo después de la Jornada 2.",
+  "Desertores Unidos eSports queda 7º con 3 puntos (1 G, 1 P, GF 1, GC 1), resaltado en dorado.",
+  "Marca la zona de clasificación (los 8 primeros) y la zona baja (los 2 últimos), como en la tabla oficial.",
+  "No cambia nada más."
  ],
- "statsPorAlias": {
-  "esege7-j1": {
-   "juanjoc_1122": {
-    "j": 1,
-    "nota": 6.2
+ "club": {
+  "ligaNombre": "ESEGE League · Temporada 7",
+  "ligaClasifican": 8,
+  "ligaBaja": 2,
+  "liga": [
+   {
+    "eq": "Everton eSports",
+    "pj": 2,
+    "g": 2,
+    "e": 0,
+    "p": 0,
+    "gf": 8,
+    "gc": 1,
+    "dg": 7,
+    "pts": 6,
+    "yo": false
    },
-   "GrofferHM": {
-    "j": 1,
-    "nota": 6.0
+   {
+    "eq": "Vikings Chile eSports",
+    "pj": 2,
+    "g": 2,
+    "e": 0,
+    "p": 0,
+    "gf": 6,
+    "gc": 0,
+    "dg": 6,
+    "pts": 6,
+    "yo": false
    },
-   "KV_Rei89": {
-    "j": 1,
-    "nota": 6.6
+   {
+    "eq": "Lyon eSports",
+    "pj": 2,
+    "g": 2,
+    "e": 0,
+    "p": 0,
+    "gf": 5,
+    "gc": 2,
+    "dg": 3,
+    "pts": 6,
+    "yo": false
    },
-   "Brandonkrr14": {
-    "j": 1,
-    "nota": 6.0
+   {
+    "eq": "Talcahuano FC",
+    "pj": 2,
+    "g": 1,
+    "e": 1,
+    "p": 0,
+    "gf": 1,
+    "gc": 0,
+    "dg": 1,
+    "pts": 4,
+    "yo": false
    },
-   "ELGarreroGBX": {
-    "j": 1,
-    "nota": 7.2
+   {
+    "eq": "Los Papayeros Rising",
+    "pj": 2,
+    "g": 1,
+    "e": 0,
+    "p": 1,
+    "gf": 5,
+    "gc": 3,
+    "dg": 2,
+    "pts": 3,
+    "yo": false
    },
-   "juanjo9925": {
-    "j": 1,
-    "nota": 8.1
+   {
+    "eq": "Real OG eSports",
+    "pj": 2,
+    "g": 1,
+    "e": 0,
+    "p": 1,
+    "gf": 2,
+    "gc": 2,
+    "dg": 0,
+    "pts": 3,
+    "yo": false
    },
-   "Onestudio": {
-    "j": 1,
-    "nota": 7.8
+   {
+    "eq": "Desertores Unidos eSports",
+    "pj": 2,
+    "g": 1,
+    "e": 0,
+    "p": 1,
+    "gf": 1,
+    "gc": 1,
+    "dg": 0,
+    "pts": 3,
+    "yo": true
    },
-   "andre25pro": {
-    "j": 1,
-    "nota": 7.1
+   {
+    "eq": "RYU eSports",
+    "pj": 2,
+    "g": 0,
+    "e": 1,
+    "p": 1,
+    "gf": 3,
+    "gc": 4,
+    "dg": -1,
+    "pts": 1,
+    "yo": false
    },
-   "BlaxXor_RM4": {
-    "j": 1,
-    "nota": 7.8
+   {
+    "eq": "Raccon Reapers",
+    "pj": 2,
+    "g": 0,
+    "e": 1,
+    "p": 1,
+    "gf": 3,
+    "gc": 6,
+    "dg": -3,
+    "pts": 1,
+    "yo": false
    },
-   "Yisuskill21": {
-    "j": 1,
-    "nota": 8.6,
-    "mvp": 1
+   {
+    "eq": "Audax eSports",
+    "pj": 2,
+    "g": 0,
+    "e": 1,
+    "p": 1,
+    "gf": 0,
+    "gc": 4,
+    "dg": -4,
+    "pts": 1,
+    "yo": false
    },
-   "Leox2008x": {
-    "j": 1,
-    "nota": 5.3
+   {
+    "eq": "Real Dynasty",
+    "pj": 2,
+    "g": 0,
+    "e": 0,
+    "p": 2,
+    "gf": 2,
+    "gc": 7,
+    "dg": -5,
+    "pts": 0,
+    "yo": false
+   },
+   {
+    "eq": "TL Albo FC",
+    "pj": 2,
+    "g": 0,
+    "e": 0,
+    "p": 2,
+    "gf": 0,
+    "gc": 6,
+    "dg": -6,
+    "pts": 0,
+    "yo": false
    }
-  },
-  "esege7-j2": {
-   "juanjoc_1122": {
-    "j": 1,
-    "nota": 7.4,
-    "vi": 1
-   },
-   "GrofferHM": {
-    "j": 1,
-    "nota": 6.2
-   },
-   "juanjo9925": {
-    "j": 1,
-    "nota": 6.9
-   },
-   "Brandonkrr14": {
-    "j": 1,
-    "nota": 6.2
-   },
-   "AdrianoCacao7": {
-    "j": 1,
-    "nota": 7.3,
-    "a": 1
-   },
-   "ELGarreroGBX": {
-    "j": 1,
-    "nota": 6.9
-   },
-   "Onestudio": {
-    "j": 1,
-    "nota": 6.8,
-    "g": 1
-   },
-   "andre25pro": {
-    "j": 1,
-    "nota": 6.6,
-    "vi": 1
-   },
-   "Chris21050": {
-    "j": 1,
-    "nota": 7.3,
-    "vi": 1
-   },
-   "Yisuskill21": {
-    "j": 1,
-    "nota": 7.9,
-    "vi": 1,
-    "mvp": 1
-   },
-   "Leox2008x": {
-    "j": 1,
-    "nota": 6.5,
-    "vi": 1
-   }
-  }
+  ]
  }
 }
