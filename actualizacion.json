@@ -1,147 +1,113 @@
 {
- "id": "esege-t7-j1j2-v2",
- "titulo": "Actualización preparada: ESEGE Temporada 7 · Jornadas 1 y 2 con alineaciones",
+ "id": "esege-t7-j1j2-stats",
+ "titulo": "Actualización preparada: estadísticas de las Jornadas 1 y 2",
  "detalle": [
-  "Plantel: entra Onestudio (MC, dorsal 18 provisional: cámbialo si usa otro) y sale CAM0TEz, que queda fuera del plantel activo sin borrarse.",
-  "Reemplaza todos los partidos de ejemplo por los reales del lunes 14 de diciembre: J1 Desertores 0-1 Talcahuano FC y J2 Desertores 1-0 Real OG Esports.",
-  "Marca quién jugó cada partido. J1: el 11 con GrofferHM en lugar de AdrianoCacao7, que llegó tarde (sin castigo). J2: el 11 completo.",
-  "J2 se ganó sin recibir goles: suma valla invicta para Leox2008x, andre25pro, Chris21050, Yisuskill21 y juanjoc_1122.",
-  "Vacía la tabla de ejemplo, quita el aviso de datos de ejemplo y deja la convocatoria libre para el próximo partido."
+  "Carga la nota (VR) de cada titular de los dos partidos, tomada de las capturas del juego.",
+  "J2 (1-0 a Real OG Esports): gol de Onestudio (PATO en el juego) con asistencia de AdrianoCacao7.",
+  "MVP de cada partido: el de mejor nota, que fue Yisuskill21 en ambos (8.6 y 7.9). Puedes cambiarlo en Rendimiento.",
+  "Se mantienen las vallas invictas de la J2. No cambia nada más: ni el plantel, ni los partidos, ni la configuración."
  ],
- "plantel": "III-_T1TO_-II-Ww; POR; 1\nNeymsr_Yt50; POR; 99\nNew_cristorojo; POR; 16\nLeox2008x; POR; 69\nChris21050; DFC; 12\nYisuskill21; DFC; 2\nHanthony; DFC; 6\nBlaxXor_RM4; DFC; 4\njuanjoc_1122; LD; 17\nandre25pro; LI; 25\nMRZYT09; LD; 27\nELGarreroGBX; MCD; 8\nAmamut2; MC; 15\njuanjo9925; MC; 10; C\nBryan_Kun28; MC; 19\nKV_Rei89; EI; 89\nBrandonkrr14; EI; 11\nGrofferHM; DC; 20\nOnestudio; MC; 18\nwabiaggig; DC; 21\nAdrianoCacao7; DC; 7\nBigJuanfra; DC; 9\n",
- "partidos": {
-  "esege7-j1": {
-   "comp": "ESEGE",
-   "temporada": "Temporada 7",
-   "fase": "Jornada 1",
-   "rival": "Talcahuano FC",
-   "fecha": "2026-12-14",
-   "hora": "21:00",
-   "local": true,
-   "estado": "Finalizado",
-   "gf": 0,
-   "gc": 1,
-   "url": "",
-   "stats": {}
-  },
-  "esege7-j2": {
-   "comp": "ESEGE",
-   "temporada": "Temporada 7",
-   "fase": "Jornada 2",
-   "rival": "Real OG Esports",
-   "fecha": "2026-12-14",
-   "hora": "21:30",
-   "local": true,
-   "estado": "Finalizado",
-   "gf": 1,
-   "gc": 0,
-   "url": "",
-   "stats": {}
-  }
- },
  "statsPorAlias": {
   "esege7-j1": {
-   "Leox2008x": {
-    "j": 1
-   },
-   "andre25pro": {
-    "j": 1
-   },
-   "BlaxXor_RM4": {
-    "j": 1
-   },
-   "Yisuskill21": {
-    "j": 1
-   },
    "juanjoc_1122": {
-    "j": 1
-   },
-   "ELGarreroGBX": {
-    "j": 1
-   },
-   "juanjo9925": {
-    "j": 1
-   },
-   "Onestudio": {
-    "j": 1
-   },
-   "KV_Rei89": {
-    "j": 1
+    "j": 1,
+    "nota": 6.2
    },
    "GrofferHM": {
-    "j": 1
+    "j": 1,
+    "nota": 6.0
+   },
+   "KV_Rei89": {
+    "j": 1,
+    "nota": 6.6
    },
    "Brandonkrr14": {
-    "j": 1
+    "j": 1,
+    "nota": 6.0
+   },
+   "ELGarreroGBX": {
+    "j": 1,
+    "nota": 7.2
+   },
+   "juanjo9925": {
+    "j": 1,
+    "nota": 8.1
+   },
+   "Onestudio": {
+    "j": 1,
+    "nota": 7.8
+   },
+   "andre25pro": {
+    "j": 1,
+    "nota": 7.1
+   },
+   "BlaxXor_RM4": {
+    "j": 1,
+    "nota": 7.8
+   },
+   "Yisuskill21": {
+    "j": 1,
+    "nota": 8.6,
+    "mvp": 1
+   },
+   "Leox2008x": {
+    "j": 1,
+    "nota": 5.3
    }
   },
   "esege7-j2": {
-   "Leox2008x": {
+   "juanjoc_1122": {
     "j": 1,
+    "nota": 7.4,
     "vi": 1
+   },
+   "GrofferHM": {
+    "j": 1,
+    "nota": 6.2
+   },
+   "juanjo9925": {
+    "j": 1,
+    "nota": 6.9
+   },
+   "Brandonkrr14": {
+    "j": 1,
+    "nota": 6.2
+   },
+   "AdrianoCacao7": {
+    "j": 1,
+    "nota": 7.3,
+    "a": 1
+   },
+   "ELGarreroGBX": {
+    "j": 1,
+    "nota": 6.9
+   },
+   "Onestudio": {
+    "j": 1,
+    "nota": 6.8,
+    "g": 1
    },
    "andre25pro": {
     "j": 1,
+    "nota": 6.6,
     "vi": 1
    },
    "Chris21050": {
     "j": 1,
+    "nota": 7.3,
     "vi": 1
    },
    "Yisuskill21": {
     "j": 1,
-    "vi": 1
+    "nota": 7.9,
+    "vi": 1,
+    "mvp": 1
    },
-   "juanjoc_1122": {
+   "Leox2008x": {
     "j": 1,
+    "nota": 6.5,
     "vi": 1
-   },
-   "ELGarreroGBX": {
-    "j": 1
-   },
-   "Onestudio": {
-    "j": 1
-   },
-   "juanjo9925": {
-    "j": 1
-   },
-   "Brandonkrr14": {
-    "j": 1
-   },
-   "GrofferHM": {
-    "j": 1
-   },
-   "AdrianoCacao7": {
-    "j": 1
    }
   }
- },
- "conv": {
-  "partido": "",
-  "formacion": "4-3-3",
-  "titulares": [],
-  "suplentes": [],
-  "conexion": "",
-  "nota": ""
- },
- "club": {
-  "ejemplo": false,
-  "temporada": "ESEGE · Temporada 7",
-  "ligaNombre": "ESEGE League · Temporada 7",
-  "liga": [],
-  "circuitos": [
-   {
-    "n": "ESEGE League",
-    "d": "Temporada 7 en juego"
-   },
-   {
-    "n": "AMC · VPA",
-    "d": "Circuitos previstos"
-   },
-   {
-    "n": "LPC",
-    "d": "Nueva temporada"
-   }
-  ]
  }
 }
