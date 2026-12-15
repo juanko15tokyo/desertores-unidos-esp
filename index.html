@@ -182,6 +182,9 @@ nav .links a:hover{color:var(--gold2);background:var(--bg3)}
 .info div{background:var(--bg3);border-radius:8px;padding:12px}
 .info small{display:block;color:var(--mute);font-size:13px}
 .info b{font:800 21px/1.1 var(--hd);text-transform:uppercase}
+.who{margin-top:20px;max-width:640px}.who select{max-width:420px}
+#whoOut{display:grid;gap:8px;margin-top:10px}.whoRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px}
+.whoRow span{color:var(--mute);font-size:14px;grid-column:1}.whoRow em{font-style:normal;font:800 18px/1.1 var(--hd);text-transform:uppercase;color:var(--gold2);grid-row:1/3;grid-column:2;align-self:center}.whoRow.off{border-left-color:var(--line)}.whoRow.off em{color:var(--mute)}
 .rule{margin-top:18px;padding:14px;border-left:3px solid var(--red);background:rgba(101,27,41,.3);border-radius:0 8px 8px 0;font-size:15px}
 @media(max-width:860px){.conv{grid-template-columns:1fr}.pitch{max-width:520px;margin:0 auto}}
 @media(max-width:480px){.pl .sh{width:38px;height:38px;font-size:16px}.pl .ps{display:none}}
@@ -190,7 +193,9 @@ nav .links a:hover{color:var(--gold2);background:var(--bg3)}
   <div class="wrap">
     <h2>Convocatoria</h2>
     <p class="lead" id="convLead">Once inicial y suplentes para la próxima fecha.</p>
-    <div class="conv">
+    <div class="who" id="who" hidden><select id="whoSel" aria-label="Busca tu nombre"></select><div id="whoOut"></div></div>
+    <div class="chips" id="convTabs" style="margin-top:18px"></div>
+    <div class="conv" id="convBody">
       <div class="pitch" id="pitch">
         <svg viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".4"><rect x="2" y="2" width="64" height="96"/><line x1="2" y1="50" x2="66" y2="50"/><circle cx="34" cy="50" r="9"/><rect x="15" y="2" width="38" height="16"/><rect x="25" y="2" width="18" height="6"/><rect x="15" y="82" width="38" height="16"/><rect x="25" y="92" width="18" height="6"/></svg>
         <div class="fmt" id="fmt"></div><div id="xi"></div>
@@ -506,18 +511,34 @@ const rPartidos=()=>{
 $('#compF').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){compSel=b.dataset.c;rPartidos()}});
 
 // ---------- convocatoria ----------
-const convText=()=>{const C=S.conv,m=S.par[C.partido],J=S.jug;const p=id=>J[id]?`${J[id].dorsal} · ${J[id].alias} (${J[id].pos})`:'—';
-  return ['*CONVOCATORIA · DESERTORES UNIDOS ESP*',m?`vs ${m.rival} · ${m.comp} · ${m.fase}`:'',m?`${dTxt(m)} · conexión ${C.conexion||'—'} · inicio ${m.hora} (hora Perú)`:'','',`*Titulares (${C.formacion||'4-3-3'})*`,...(C.titulares||[]).map(p),'','*Suplentes*',...(C.suplentes||[]).map(p),'',C.nota||'','El rugido nos une.'].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')};
+// Convocatorias: una por partido (S.par[id].conv). La antigua S.conv se respeta como respaldo.
+const convOf=mid=>{const m=S.par[mid];if(m&&m.conv)return m.conv;if(S.conv&&S.conv.partido===mid&&(S.conv.titulares||[]).some(Boolean))return S.conv;return null};
+const convMatches=()=>upcoming().filter(m=>convOf(m.id));
+let convSel='';
+const convText=(mid=convSel)=>{const C=convOf(mid)||{},m=S.par[mid],J=S.jug;const p=id=>J[id]?`${J[id].dorsal} · ${J[id].alias} (${J[id].pos})`:'—';
+  return ['*CONVOCATORIA · DESERTORES UNIDOS ESP*',m?`vs ${m.rival} · ${m.comp} · ${m.fase}`:'',m?`${dTxt(m)} · conexión ${C.conexion||'—'} · inicio ${m.hora} (hora Perú)`:'','',`*Titulares (${C.formacion||'4-3-3'})*`,...(C.titulares||[]).filter(Boolean).map(p),'','*Suplentes*',...(C.suplentes||[]).map(p),'',C.nota||'','El rugido nos une.'].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')};
+const roleIn=(C,pid)=>{if(!C)return null;const i=(C.titulares||[]).indexOf(pid);if(i>=0)return 'Titular · '+((FORM[C.formacion]||FORM['4-3-3']).r[i]||'');return (C.suplentes||[]).includes(pid)?'Suplente':null};
 const rConv=()=>{
-  const C=S.conv||{},F=FORM[C.formacion]||FORM['4-3-3'],m=S.par[C.partido],J=S.jug;
+  const list=convMatches();if(!list.some(m=>m.id===convSel))convSel=list[0]?list[0].id:'';
+  $('#convTabs').innerHTML=list.length>1?list.map(m=>`<button class="chip" type="button" data-m="${esc(m.id)}" aria-pressed="${m.id===convSel}">${esc(m.fase||m.comp)} · vs ${esc(m.rival)}</button>`).join(''):'';
+  const C=convOf(convSel)||{},F=FORM[C.formacion]||FORM['4-3-3'],m=S.par[convSel],J=S.jug;
+  $('#convBody').hidden=!m;
   $('#fmt').textContent=C.formacion||'4-3-3';
   $('#xi').innerHTML=(C.titulares||[]).map((id,i)=>{const p=J[id];const[x,y]=F.c[i]||[50,50];if(!p||p.activo===false)return '';
     return `<div class="pl" style="left:${x}%;top:${y}%"><div class="sh">${esc(p.dorsal)}</div><div class="nm">${esc(p.alias)}</div><div class="ps">${esc(F.r[i])}</div></div>`}).join('');
   $('#bench').innerHTML=(C.suplentes||[]).filter(id=>J[id]&&J[id].activo!==false).map(id=>{const p=J[id];return `<li><span class="num">${esc(p.dorsal)}</span><span>${esc(p.alias)}</span><span class="pos">${esc(p.pos)}</span></li>`}).join('')||'<li class="empty">Sin suplentes.</li>';
-  $('#convLead').textContent=m?`Once inicial y suplentes contra ${m.rival} (${m.comp} · ${m.fase}).`:'La convocatoria se publica antes de cada fecha.';
+  $('#convLead').textContent=m?(list.length>1?`Hay ${list.length} convocatorias publicadas. Elige el partido o busca tu nombre.`:`Once inicial y suplentes contra ${m.rival} (${m.comp} · ${m.fase}).`):'La convocatoria se publica antes de cada fecha.';
   $('#convInfo').innerHTML=m?`<div><small>Rival</small><b>${esc(m.rival)}</b></div><div><small>Fecha</small><b>${dTxt(m)}</b></div><div><small>Conexión</small><b>${esc(C.conexion||'—')}</b></div><div><small>Inicio (Perú)</small><b>${esc(m.hora)}</b></div>`:'';
   $('#convNote').textContent=C.nota||'';$('#convNote').hidden=!C.nota;
+  const ps=players().filter(p=>p.activo!==false).sort((a,b)=>a.alias.localeCompare(b.alias));
+  $('#who').hidden=!list.length;const cur=$('#whoSel').value;
+  $('#whoSel').innerHTML='<option value="">¿En qué partido juego? Elige tu nombre</option>'+ps.map(p=>`<option value="${esc(p.id)}" ${p.id===cur?'selected':''}>${esc(p.alias)}</option>`).join('');
+  rWho();
 };
+const rWho=()=>{const pid=$('#whoSel').value,list=convMatches();
+  $('#whoOut').innerHTML=pid?list.map(m=>{const r=roleIn(convOf(m.id),pid);return `<div class="whoRow ${r?'':'off'}"><b>${esc(m.fase)} · vs ${esc(m.rival)}</b><span>${dTxt(m)} · ${esc(m.hora)}</span><em>${esc(r||'No convocado')}</em></div>`}).join(''):''};
+$('#whoSel').addEventListener('change',rWho);
+$('#convTabs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){convSel=b.dataset.m;rConv()}});
 $('#copyConv').addEventListener('click',async e=>{const b=e.currentTarget;
   try{await navigator.clipboard.writeText(convText());b.textContent='Copiada. Pégala en el grupo'}catch{b.textContent='No se pudo copiar aquí'}
   setTimeout(()=>b.textContent='Copiar para WhatsApp o Discord',2500)});
@@ -702,7 +723,7 @@ const bPartidos=()=>{
 let rendSel='';
 const tRend=()=>{const ms=matches().reverse();if(!ms.length)return '<p class="empty">Primero crea un partido.</p>';
   if(!S.par[rendSel])rendSel=(finished()[0]||ms[0]).id;
-  const m=S.par[rendSel],st=m.stats||{};const conv=S.conv.partido===rendSel?new Set([...(S.conv.titulares||[]),...(S.conv.suplentes||[])]):null;
+  const m=S.par[rendSel],st=m.stats||{};const cv=convOf(rendSel);const conv=cv?new Set((cv.titulares||[]).filter(Boolean)):null;
   const ps=players().filter(p=>p.activo!==false||st[p.id]).sort((a,b)=>POS.indexOf(a.pos)-POS.indexOf(b.pos)||a.dorsal-b.dorsal);
   const noStats=!Object.keys(st).length;
   return `<h3>Rendimiento por partido</h3><label style="max-width:520px">Partido<select id="rSel">${opts(ms.map(x=>[x.id,mLabel(x)+(x.estado==='Finalizado'?` (${x.gf}-${x.gc})`:' · '+x.estado)]),rendSel)}</select></label>
@@ -728,23 +749,38 @@ const bRend=()=>{
 };
 
 // --- Convocatoria
-const tConv=()=>{const C=S.conv||{},F=FORM[C.formacion]||FORM['4-3-3'];const up=upcoming();const all=up.length?up:matches().reverse();
-  return `<h3>Convocatoria</h3><div class="fgrid">
-  <label>Partido<select id="cP">${opts(all.map(m=>[m.id,mLabel(m)]),C.partido)}</select></label>
+let convEdit='';
+const tConv=()=>{const up=upcoming();const all=up.length?up:matches().reverse();
+  if(!all.length)return '<p class="empty">Primero crea el partido en la pestaña Partidos.</p>';
+  if(!all.some(m=>m.id===convEdit))convEdit=(all.find(m=>!convOf(m.id))||all[0]).id;
+  const C=convOf(convEdit)||{},F=FORM[C.formacion]||FORM['4-3-3'];
+  const others=matches().filter(m=>m.id!==convEdit&&convOf(m.id)).reverse();
+  return `<h3>Convocatorias</h3><p class="hint">Cada partido tiene su propia convocatoria. En la web se muestran todas las de los próximos partidos, y cada jugador puede buscar su nombre para ver en cuál juega.</p>
+  <div class="chips" style="margin-bottom:18px">${all.map(m=>`<button class="chip" type="button" data-cm="${esc(m.id)}" aria-pressed="${m.id===convEdit}">${esc(m.fase||m.comp)} · vs ${esc(m.rival)}${convOf(m.id)?' ✓':''}</button>`).join('')}</div>
+  <div class="fgrid">
   <label>Formación<select id="cF">${opts(Object.keys(FORM).map(k=>[k,k]),C.formacion||'4-3-3')}</select></label>
-  <label>Hora de conexión<input type="time" id="cH" value="${esc(C.conexion||'')}"></label></div>
+  <label>Hora de conexión<input type="time" id="cH" value="${esc(C.conexion||'')}"></label>
+  ${others.length?`<label class="full">Copiar el once de otra convocatoria<select id="cCp"><option value="">— elegir —</option>${opts(others.map(m=>[m.id,mLabel(m)]),'')}</select></label>`:''}</div>
   <h3 style="margin-top:26px">Once inicial</h3><div class="slots" id="cXI">${F.r.map((r,i)=>`<label>${i+1}. ${r}<select data-i="${i}">${plOpts((C.titulares||[])[i])}</select></label>`).join('')}</div>
   <h3 style="margin-top:26px">Suplentes</h3><div class="slots" id="cB">${players().filter(p=>p.activo!==false).sort((a,b)=>a.dorsal-b.dorsal).map(p=>`<label class="chk"><input type="checkbox" value="${esc(p.id)}" ${(C.suplentes||[]).includes(p.id)?'checked':''}> ${esc(p.dorsal)} · ${esc(p.alias)}</label>`).join('')}</div>
   <label style="margin-top:20px">Indicaciones<textarea id="cN">${esc(C.nota||'')}</textarea></label>
-  <div class="bar2"><button class="btn fill" type="button" id="cSave">Publicar convocatoria</button><button class="btn ghost" type="button" id="cCopy">Copiar texto</button></div>`};
+  <div class="bar2"><button class="btn fill" type="button" id="cSave">Publicar convocatoria</button><button class="btn ghost" type="button" id="cCopy">Copiar texto</button>${convOf(convEdit)?'<button class="btn danger" type="button" id="cDel">Quitar convocatoria</button>':''}</div>`};
 const bConv=()=>{
+  $('#ab').querySelectorAll('[data-cm]').forEach(b=>b.addEventListener('click',()=>{convEdit=b.dataset.cm;rTab()}));
   $('#cF')?.addEventListener('change',e=>{const F=FORM[e.target.value];$('#cXI').querySelectorAll('label').forEach((l,i)=>l.firstChild.textContent=`${i+1}. ${F.r[i]} `)});
+  $('#cCp')?.addEventListener('change',e=>{const C=convOf(e.target.value);if(!C)return;$('#cF').value=C.formacion||'4-3-3';$('#cF').dispatchEvent(new Event('change'));
+    $('#cXI').querySelectorAll('select').forEach((s,i)=>s.value=(C.titulares||[])[i]||'');$('#cB').querySelectorAll('input').forEach(i=>i.checked=(C.suplentes||[]).includes(i.value));$('#cH').value=C.conexion||'';toast('Once copiado. Ajusta y publica.')});
   $('#cSave')?.addEventListener('click',async()=>{const xi=[...$('#cXI').querySelectorAll('select')].map(s=>s.value);const f=xi.filter(Boolean);
+    if(!f.length){toast('Elige al menos un titular.');return}
     if(new Set(f).size!==f.length){toast('Hay un jugador repetido en el once.');return}
     const sup=[...$('#cB').querySelectorAll('input:checked')].map(i=>i.value).filter(id=>!xi.includes(id));
-    const d={partido:$('#cP').value,formacion:$('#cF').value,titulares:xi,suplentes:sup,conexion:$('#cH').value,nota:$('#cN').value.trim()};
-    if(await save('config/convocatoria',d)){S.conv=d;render()}});
-  $('#cCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(convText());toast('Texto copiado (versión guardada)')}catch{toast('No se pudo copiar aquí')}});
+    const conv={formacion:$('#cF').value,titulares:xi,suplentes:sup,conexion:$('#cH').value,nota:$('#cN').value.trim()};
+    const d={...S.par[convEdit],conv};delete d.id;delete d.t;
+    if(await save('partidos/'+convEdit,d)){render();rTab();toast('Convocatoria publicada ✓')}});
+  $('#cDel')?.addEventListener('click',e=>confirmBtn(e.currentTarget,async()=>{const d={...S.par[convEdit]};delete d.conv;delete d.id;delete d.t;
+    const legacy=S.conv&&S.conv.partido===convEdit;const prevC=S.conv;if(legacy)S.conv={};
+    if(await save('partidos/'+convEdit,d)){render();rTab()}else if(legacy)S.conv=prevC}));
+  $('#cCopy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(convText(convEdit));toast('Texto copiado (versión publicada)')}catch{toast('No se pudo copiar aquí')}});
 };
 
 // --- Plantel
